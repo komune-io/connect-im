@@ -27,7 +27,7 @@ import org.keycloak.services.ErrorResponse
 import org.keycloak.services.ServicesLogger
 import org.keycloak.services.resources.LoginActionsService
 import org.keycloak.services.resources.admin.AdminEventBuilder
-import org.keycloak.services.resources.admin.permissions.AdminPermissionEvaluator
+import org.keycloak.services.resources.admin.fgap.AdminPermissionEvaluator
 import org.keycloak.theme.Theme
 import org.keycloak.theme.beans.LinkExpirationFormatterMethod
 import org.keycloak.authentication.requiredactions.util.RequiredActionsValidator
@@ -65,8 +65,9 @@ class WelcomeEmailAdminResource(
         // A realm whose theme has no welcome template keeps the mail, and the lifespan, it always had.
         val hasWelcome = listOf("html", "text").all { theme.getTemplate("$it/$WELCOME_TEMPLATE") != null }
         val seconds = lifespan.takeIf { hasWelcome } ?: realm.actionTokenGeneratedByAdminLifespan
+        val expiration = Math.toIntExact(Time.currentTimeSeconds() + seconds)
         val token = ExecuteActionsActionToken(
-            user.id, user.email, Time.currentTime() + seconds, actions, target.redirectUri, target.clientId
+            user.id, user.email, expiration, actions, target.redirectUri, target.clientId
         )
         val link = linkOf(token)
         val minutes = TimeUnit.SECONDS.toMinutes(seconds.toLong())
@@ -74,12 +75,13 @@ class WelcomeEmailAdminResource(
 
         try {
             if (hasWelcome) {
-                val locale = session.context.resolveLocale(user, theme.type)
+                val locale = session.context.resolveLocale(user, true)
                 mail.send(
                     WELCOME_SUBJECT,
                     WELCOME_TEMPLATE,
                     hashMapOf(
                         Constants.TEMPLATE_ATTR_REQUIRED_ACTIONS to token.requiredActions,
+                        Constants.IGNORE_ACCEPT_LANGUAGE_HEADER to true,
                         "link" to link,
                         "linkExpiration" to minutes,
                         "linkExpirationFormatter" to LinkExpirationFormatterMethod(theme.getMessages(locale), locale),
@@ -87,6 +89,7 @@ class WelcomeEmailAdminResource(
                 )
             } else {
                 mail.setAttribute(Constants.TEMPLATE_ATTR_REQUIRED_ACTIONS, token.requiredActions)
+                    .setAttribute(Constants.IGNORE_ACCEPT_LANGUAGE_HEADER, true)
                     .sendExecuteActions(link, minutes)
             }
         } catch (e: EmailException) {

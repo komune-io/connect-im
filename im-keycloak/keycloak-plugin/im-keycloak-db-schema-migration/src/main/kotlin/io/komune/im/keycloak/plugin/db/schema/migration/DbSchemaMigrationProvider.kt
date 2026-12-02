@@ -5,6 +5,7 @@ import org.keycloak.connections.jpa.entityprovider.JpaEntityProvider
 
 class DbSchemaMigrationProvider: JpaEntityProvider {
 
+    @Deprecated("Deprecated in Keycloak JpaEntityProvider")
     override fun getEntities(): List<Class<*>> = emptyList()
 
     override fun getChangelogLocation(): String = "META-INF/im-changelog.xml"
