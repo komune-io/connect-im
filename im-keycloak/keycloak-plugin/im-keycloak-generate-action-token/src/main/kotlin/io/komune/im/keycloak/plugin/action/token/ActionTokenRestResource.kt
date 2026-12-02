@@ -43,7 +43,7 @@ class ActionTokenRestResource(
         val auth = AppAuthManager.BearerTokenAuthenticator(session).authenticate()
             ?: throw NotAuthorizedException("Bearer")
 
-        if (auth.token.resourceAccess[client]?.isUserInRole(role) != true) {
+        if (auth.token().resourceAccess[client]?.isUserInRole(role) != true) {
             throw ForbiddenException(message)
         }
     }

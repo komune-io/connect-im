@@ -1,6 +1,7 @@
 package io.komune.im.core.client.api
 
 import io.komune.im.commons.addWildcard
+import io.komune.im.commons.model.ClientId
 import io.komune.im.commons.utils.mapAsync
 import io.komune.im.core.client.domain.command.ClientCreateCommand
 import io.komune.im.core.client.domain.command.ClientCreatedEvent
@@ -89,6 +90,15 @@ class ClientCoreAggregateService(
         return result
     }
 
+    suspend fun addDefaultClientScope(clientId: ClientId, scopeName: String) {
+        val keycloakClient = keycloakClientProvider.getClient()
+        val scope = keycloakClient.realm().clientScopes().findAll()
+            .firstOrNull { it.name == scopeName }
+            ?: return
+        keycloakClient.client(clientId).addDefaultClientScope(scope.id)
+        logger.info("Added default client scope[$scopeName] for client ID: $clientId")
+    }
+
     private fun accessTokenClaim(name: String): ProtocolMapperRepresentation {
         logger.info("Creating access token claim for name: $name")
         return ProtocolMapperRepresentation().apply {
@@ -104,5 +114,9 @@ class ClientCoreAggregateService(
                 "jsonType.label" to "String"
             )
         }
+    }
+
+    companion object {
+        const val ADMIN_API_CLIENT_SCOPE = "kc-admin-api"
     }
 }

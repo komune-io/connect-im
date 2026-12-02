@@ -83,5 +83,9 @@ class ImInitScript(
                 roles = realmClientRoles
             )
         )
+        clientCoreAggregateService.addDefaultClientScope(
+            clientId = imClientId,
+            scopeName = ClientCoreAggregateService.ADMIN_API_CLIENT_SCOPE
+        )
     }
 }
