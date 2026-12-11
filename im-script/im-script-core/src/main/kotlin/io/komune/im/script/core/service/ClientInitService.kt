@@ -75,6 +75,10 @@ class ClientInitService(
                     roles = this.realmManagementRoles ?: DEFAULT_REALM_MANAGEMENT_ROLES
                 )
             )
+            clientCoreAggregateService.addDefaultClientScope(
+                clientId = clientId,
+                scopeName = ClientCoreAggregateService.ADMIN_API_CLIENT_SCOPE
+            )
         }
     }
 
