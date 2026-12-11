@@ -33,6 +33,7 @@ class ClientInitService(
         logger = logger,
         find = {
             clientCoreFinderService.getByIdentifierOrNull(appClient.clientId)?.id
+                ?.also { appClient.addAdminApiScope(it) }
         },
         create = {
             val secret = appClient.clientSecret ?: UUID.randomUUID().toString()
@@ -63,10 +64,13 @@ class ClientInitService(
         )
     ).id
 
+    private fun AppClient.callsAdminApi(): Boolean =
+        realmManagementRoles == null || realmManagementRoles.isNotEmpty()
+
     private suspend fun AppClient.grantClientRoles(
         clientId: ClientId
     ) {
-        if (this.realmManagementRoles == null || this.realmManagementRoles.isNotEmpty()) {
+        if (callsAdminApi()) {
             val realmManagementId = clientCoreFinderService.getByIdentifier("realm-management").id
             val _ = clientCoreAggregateService.grantClientRoles(
                 ClientGrantClientRolesCommand(
@@ -75,6 +79,14 @@ class ClientInitService(
                     roles = this.realmManagementRoles ?: DEFAULT_REALM_MANAGEMENT_ROLES
                 )
             )
+            addAdminApiScope(clientId)
+        }
+    }
+
+    // Also run on clients that already exist: those created before Keycloak 26.8 lack the scope,
+    // and the Admin REST API rejects their tokens without it.
+    private suspend fun AppClient.addAdminApiScope(clientId: ClientId) {
+        if (callsAdminApi()) {
             clientCoreAggregateService.addDefaultClientScope(
                 clientId = clientId,
                 scopeName = ClientCoreAggregateService.ADMIN_API_CLIENT_SCOPE

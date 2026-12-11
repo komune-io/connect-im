@@ -2,6 +2,7 @@ package io.komune.im.script.space.config
 
 import io.komune.im.bdd.spring.SpringTestConfiguration
 import io.komune.im.commons.auth.AuthContext
+import io.komune.im.core.client.api.ClientCoreAggregateService
 import io.komune.im.infra.keycloak.client.KeycloakClientProvider
 import io.komune.im.script.core.config.properties.ImScriptSpaceProperties
 import io.komune.im.script.core.config.properties.toAuthRealm
@@ -77,6 +78,45 @@ class SpaceCreateScriptTest: SpringTestConfiguration() {
 
         }
     }
+    @Test
+    fun spaceRootClientMustCarryTheAdminApiScopeOnNewAndExistingSpaces() = runTest {
+        val spaceName = "im-test-${UUID.randomUUID().hashCode().absoluteValue}"
+        val clientId = defaultSpaceRootClientId(spaceName)
+        val data = SpaceCreateProperties(
+            identifier = spaceName,
+            rootClient = ClientCredentials(
+                clientId = clientId,
+                clientSecret = "secret"
+            )
+        )
+        val adminApiScope = ClientCoreAggregateService.ADMIN_API_CLIENT_SCOPE
+
+        spaceCreateScript.createScript(data)
+
+        val newRealmAuth = imScriptSpaceProperties.auth.toAuthRealm(data.spaceIdentifier)
+        withContext(AuthContext(newRealmAuth)) {
+            val client = keycloakClientProvider.getClient()
+            val rootClient = client.client(clientInitService.getAppClientId(clientId)!!.id)
+            val scope = rootClient.defaultClientScopes.firstOrNull { it.name == adminApiScope }
+            Assertions.assertThat(scope)
+                .describedAs("A new space root client carries the $adminApiScope scope")
+                .isNotNull
+
+            // A root client created before Keycloak 26.8
+            rootClient.removeDefaultClientScope(scope!!.id)
+        }
+
+        spaceCreateScript.createScript(data)
+
+        withContext(AuthContext(newRealmAuth)) {
+            val client = keycloakClientProvider.getClient()
+            val rootClient = client.client(clientInitService.getAppClientId(clientId)!!.id)
+            Assertions.assertThat(rootClient.defaultClientScopes.map { it.name })
+                .describedAs("Re-running the script on an existing space adds the $adminApiScope scope")
+                .contains(adminApiScope)
+        }
+    }
+
     @Test
     fun defaultRoleMustHoldTheSelfPermissionsOnNewAndExistingSpaces() = runTest {
         val spaceName = "im-test-${UUID.randomUUID().hashCode().absoluteValue}"

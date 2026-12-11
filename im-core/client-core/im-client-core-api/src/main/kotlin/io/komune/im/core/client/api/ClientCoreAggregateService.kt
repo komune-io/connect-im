@@ -92,10 +92,12 @@ class ClientCoreAggregateService(
 
     suspend fun addDefaultClientScope(clientId: ClientId, scopeName: String) {
         val keycloakClient = keycloakClientProvider.getClient()
+        val client = keycloakClient.client(clientId)
+        if (client.defaultClientScopes.any { it.name == scopeName }) return
         val scope = keycloakClient.realm().clientScopes().findAll()
             .firstOrNull { it.name == scopeName }
             ?: return
-        keycloakClient.client(clientId).addDefaultClientScope(scope.id)
+        client.addDefaultClientScope(scope.id)
         logger.info("Added default client scope[$scopeName] for client ID: $clientId")
     }
 
