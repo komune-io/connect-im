@@ -10,4 +10,5 @@ dependencies {
     testImplementation(libs.bundles.junit)
     testImplementation(libs.bundles.keycloak.all)
     testImplementation(libs.keycloak.model.jpa)
+    testImplementation(libs.mockito.core)
 }
