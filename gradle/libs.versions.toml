@@ -1,6 +1,6 @@
 [versions]
 fixers = "0.50.0"
-connect = "0.31.0"
+connect = "0.32.0-SNAPSHOT"
 keycloak = "26.8.2"
 keycloakAdmin = "26.0.13"
 freemarker = "2.3.35"
