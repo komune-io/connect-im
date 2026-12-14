@@ -18,7 +18,6 @@ WORKDIR /opt/keycloak
 
 ENV KC_DB=postgres
 
-ENV KC_PROXY=none
 ENV KC_HTTP_ENABLED=true
 ENV KC_HOSTNAME_STRICT=false
 ENV KC_HOSTNAME=localhost
