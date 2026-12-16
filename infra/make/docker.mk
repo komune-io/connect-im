@@ -3,6 +3,7 @@ DOCKER_PLATFORM =  linux/arm64,linux/amd64
 
 include ./gradle.properties
 include infra/make/integration-tests.mk
+include infra/hadolint/hadolint.mk
 
 IM_APP_NAME	   	 	:= im-gateway
 IM_APP_IMG	    	:= ${IM_APP_NAME}:${VERSION}
@@ -98,7 +99,7 @@ docker-script-promote:
 
 ## Keycloak
 docker-keycloak-lint:
-	@docker run --rm -i hadolint/hadolint hadolint - < ${KEYCLOAK_DOCKERFILE}
+	@docker run --rm -i ${HADOLINT_IMAGE} hadolint - < ${KEYCLOAK_DOCKERFILE}
 
 docker-keycloak-build:
 	@echo 'Build ${KEYCLOAK_IMG}'
