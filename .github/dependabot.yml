@@ -12,3 +12,7 @@ updates:
     directory: "/infra/docker/keycloak"
     schedule:
       interval: "weekly"
+  - package-ecosystem: "docker"
+    directory: "/infra/hadolint"
+    schedule:
+      interval: "weekly"
