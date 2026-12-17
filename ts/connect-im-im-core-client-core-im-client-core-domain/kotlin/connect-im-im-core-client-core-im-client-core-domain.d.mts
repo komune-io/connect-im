@@ -179,14 +179,6 @@ export declare namespace ExceptionCodes {
         }
     }
 }
-export declare interface AddressDTO {
-    readonly street: string;
-    readonly postalCode: string;
-    readonly city: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.commons.model.AddressDTO": unique symbol;
-    };
-}
 export declare class Address implements AddressDTO {
     constructor(street: string, postalCode: string, city: string);
     get street(): string;
@@ -203,6 +195,14 @@ export declare namespace Address {
     namespace $metadata$ {
         const constructor: abstract new () => Address;
     }
+}
+export declare interface AddressDTO {
+    readonly street: string;
+    readonly postalCode: string;
+    readonly city: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.commons.model.AddressDTO": unique symbol;
+    };
 }
 export declare interface Command extends Message {
     readonly __doNotUseOrImplementIt: {
