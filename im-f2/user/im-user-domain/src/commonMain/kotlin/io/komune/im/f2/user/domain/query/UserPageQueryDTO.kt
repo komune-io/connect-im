@@ -1,14 +1,10 @@
 package io.komune.im.f2.user.domain.query
 
 import f2.dsl.cqrs.Query
-import f2.dsl.cqrs.page.PageDTO
 import f2.dsl.fnc.F2Function
 import io.komune.im.commons.model.OrganizationId
-import io.komune.im.f2.user.domain.model.User
-import io.komune.im.f2.user.domain.model.UserDTO
 import kotlin.js.JsExport
 import kotlin.js.JsName
-import kotlinx.serialization.Serializable
 
 /**
  * Get a page of users.
@@ -80,49 +76,3 @@ interface UserPageQueryDTO: Query {
     val offset: Int?
     val limit: Int?
 }
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class UserPageQuery(
-    override val organizationId: OrganizationId? = null,
-    override val organizationName: String? = null,
-    override val name: String? = null,
-    override val email: String? = null,
-    override val role: String? = null,
-    override val attributes: Map<String, String>? = null,
-    override val withDisabled: Boolean = false,
-    override val roles: List<String>? = null,
-    override val offset: Int? = null,
-    override val limit: Int? = null
-): UserPageQueryDTO
-
-/**
- * @d2 result
- * @parent [UserPageFunction]
- */
-@JsExport
-@JsName("UserPageResultDTO")
-interface UserPageResultDTO: PageDTO<UserDTO> {
-    /**
-     * Users matching the filters.
-     */
-    override val items: List<UserDTO>
-
-    /**
-     * Total count of users matching the filters.
-     */
-    override val total: Int
-}
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class UserPageResult(
-    override val items: List<User>,
-    override val total: Int
-): UserPageResultDTO

@@ -4,7 +4,6 @@ import f2.dsl.cqrs.page.OffsetPagination
 import f2.dsl.cqrs.page.PageDTO
 import f2.spring.exception.NotFoundException
 import io.komune.im.commons.model.OrganizationId
-import io.komune.im.commons.model.RoleIdentifier
 import io.komune.im.commons.model.UserId
 import io.komune.im.commons.utils.mapAsync
 import io.komune.im.commons.utils.matches
@@ -98,14 +97,3 @@ class UserCoreFinderService(
         }.filter { !it.isApiKey }
     }
 }
-
-/** What [UserCoreFinderService.page] keeps; a null criterion keeps everything. */
-data class UserCoreFilter(
-    val ids: Collection<UserId>? = null,
-    val organizationIds: Collection<OrganizationId>? = null,
-    val name: String? = null,
-    val email: String? = null,
-    val roles: Collection<RoleIdentifier>? = null,
-    val attributes: Map<String, String>? = null,
-    val isDisabledIncluded: Boolean = false,
-)

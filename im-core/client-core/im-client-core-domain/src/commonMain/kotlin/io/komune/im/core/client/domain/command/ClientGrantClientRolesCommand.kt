@@ -9,8 +9,3 @@ data class ClientGrantClientRolesCommand(
     val providerClientId: ClientId,
     val roles: Collection<String>
 )
-
-@Serializable
-data class ClientGrantedClientRolesEvent(
-    val id: ClientId
-)

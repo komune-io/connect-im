@@ -99,12 +99,3 @@ class ApiKeyFinderService(
     private fun List<ApiKeyModel>.filteredByName(search: String?): List<ApiKeyModel> =
         search?.let { this.filter { apiKey -> apiKey.name.contains(search, true) } } ?: this
 }
-
-/** What [ApiKeyFinderService.page] keeps; a null criterion keeps everything. */
-data class ApiKeyFilter(
-    val search: String? = null,
-    val organizationId: OrganizationId? = null,
-    val role: String? = null,
-    val attributes: Map<String, String>? = null,
-    val isDisabledIncluded: Boolean = false,
-)

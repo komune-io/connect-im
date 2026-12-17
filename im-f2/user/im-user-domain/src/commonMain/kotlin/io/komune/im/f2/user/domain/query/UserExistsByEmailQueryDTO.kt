@@ -1,10 +1,8 @@
 package io.komune.im.f2.user.domain.query
 
-import f2.dsl.cqrs.Event
 import f2.dsl.cqrs.Query
 import f2.dsl.fnc.F2Function
 import kotlin.js.JsExport
-import kotlinx.serialization.Serializable
 
 /**
  * Check if a user exists by email.
@@ -26,34 +24,3 @@ interface UserExistsByEmailQueryDTO: Query {
      */
     val email: String
 }
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class UserExistsByEmailQuery(
-    override val email: String
-): UserExistsByEmailQueryDTO
-
-/**
- * @d2 result
- * @parent [UserExistsByEmailFunction]
- */
-@JsExport
-interface UserExistsByEmailResultDTO: Event {
-    /**
-     * True if the user exists, false else.
-     * @example true
-     */
-    val item: Boolean
-}
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class UserExistsByEmailResult(
-    override val item: Boolean
-): UserExistsByEmailResultDTO

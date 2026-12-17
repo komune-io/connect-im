@@ -13,7 +13,3 @@ data class OrganizationCoreDefineCommand(
     val parentOrganizationId: OrganizationId? = null,
     val attributes: Map<String, String>?,
 )
-
-data class OrganizationCoreDefinedEvent(
-    val id: OrganizationId
-)

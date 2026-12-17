@@ -4,7 +4,6 @@ import f2.dsl.fnc.F2Function
 import io.komune.im.core.organization.domain.command.OrganizationCoreDeleteCommand
 import io.komune.im.core.organization.domain.command.OrganizationCoreDeletedEvent
 import io.komune.im.core.organization.domain.command.OrganizationCoreDeleteCommandDTO
-import io.komune.im.core.organization.domain.command.OrganizationCoreDeletedEventDTO
 import kotlin.js.JsExport
 
 /**
@@ -24,11 +23,5 @@ typealias OrganizationDeleteFunction = F2Function<OrganizationDeleteCommand, Org
 interface OrganizationDeleteCommandDTO: OrganizationCoreDeleteCommandDTO
 
 typealias OrganizationDeleteCommand = OrganizationCoreDeleteCommand
-
-/**
- * Event sent when an organization has been deleted.
- */
-@JsExport
-interface OrganizationDeletedEventDTO: OrganizationCoreDeletedEventDTO
 
 typealias OrganizationDeletedEvent = OrganizationCoreDeletedEvent

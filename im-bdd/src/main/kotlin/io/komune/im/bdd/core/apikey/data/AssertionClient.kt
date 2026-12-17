@@ -94,13 +94,3 @@ class AssertionClient(
         }
     }
 }
-
-/** The fields a client assertion compares. */
-data class ClientFields(
-    val id: ClientId,
-    val identifier: ClientIdentifier,
-    val isPublicClient: Boolean,
-    val isDirectAccessGrantsEnabled: Boolean,
-    val isServiceAccountsEnabled: Boolean,
-    val isStandardFlowEnabled: Boolean,
-)

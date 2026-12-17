@@ -1,16 +1,13 @@
 package io.komune.im.f2.user.domain.command
 
 import f2.dsl.cqrs.Command
-import f2.dsl.cqrs.Event
 import f2.dsl.fnc.F2Function
-import io.komune.im.commons.model.Address
 import io.komune.im.commons.model.AddressDTO
 import io.komune.im.commons.model.OrganizationId
 import io.komune.im.commons.model.RoleIdentifier
 import io.komune.im.commons.model.UserId
 import kotlin.js.JsExport
 import kotlin.js.JsName
-import kotlinx.serialization.Serializable
 
 /**
  * Update a user.
@@ -68,40 +65,3 @@ interface UserUpdateCommandDTO: Command {
      */
     val attributes: Map<String, String>?
 }
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class UserUpdateCommand(
-    override val id: UserId,
-    override val givenName: String,
-    override val familyName: String,
-    override val address: Address?,
-    override val phone: String?,
-    override val roles: List<RoleIdentifier>,
-    override val memberOf: OrganizationId?,
-    override val attributes: Map<String, String>?,
-): UserUpdateCommandDTO
-
-/**
- * @d2 event
- * @parent [UserUpdateFunction]
- */
-@JsExport
-interface UserUpdatedEventDTO: Event {
-    /**
-     * Id of the updated user.
-     */
-    val id: UserId
-}
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class UserUpdatedEvent(
-    override val id: UserId
-): UserUpdatedEventDTO

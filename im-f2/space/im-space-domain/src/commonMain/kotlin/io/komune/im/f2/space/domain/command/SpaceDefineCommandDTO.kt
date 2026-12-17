@@ -1,11 +1,9 @@
 package io.komune.im.f2.space.domain.command
 
 import f2.dsl.cqrs.Command
-import f2.dsl.cqrs.Event
 import f2.dsl.fnc.F2Function
 import io.komune.im.commons.model.SpaceIdentifier
 import kotlin.js.JsExport
-import kotlinx.serialization.Serializable
 
 /**
  * Create or update a space.
@@ -59,63 +57,3 @@ interface SpaceDefineCommandDTO: Command {
      */
     val sslRequired: String?
 }
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class SpaceDefineCommand(
-    override val identifier: String,
-    override val displayName: String?,
-    override val theme: String?,
-    override val smtp: Map<String, String>?,
-    override val locales: List<String>?,
-    override val settings: SpaceSettings?,
-    override val mfa: List<String>?,
-    override val sslRequired: String? = null,
-): SpaceDefineCommandDTO
-
-/**
- * @d2 inherit
- */
-@JsExport
-interface SpaceSettingsDTO {
-    val registrationAllowed: Boolean?
-    val rememberMe: Boolean?
-    val resetPasswordAllowed: Boolean?
-    val registrationEmailAsUsername: Boolean?
-}
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class SpaceSettings(
-    override val registrationAllowed: Boolean?,
-    override val rememberMe: Boolean?,
-    override val resetPasswordAllowed: Boolean?,
-    override val registrationEmailAsUsername: Boolean?
-): SpaceSettingsDTO
-
-/**
- * @d2 event
- * @parent [SpaceDefineFunction]
- */
-@JsExport
-interface SpaceDefinedEventDTO: Event {
-    /**
-     * Identifier of the defined space.
-     */
-    val identifier: SpaceIdentifier
-}
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class SpaceDefinedEvent(
-    override val identifier: SpaceIdentifier,
-): SpaceDefinedEventDTO

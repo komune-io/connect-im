@@ -1,6 +1,5 @@
 package io.komune.im.core.client.domain.command
 
-import io.komune.im.commons.model.ClientId
 import io.komune.im.commons.model.ClientIdentifier
 import kotlinx.serialization.Serializable
 
@@ -19,9 +18,4 @@ data class ClientCreateCommand(
     val adminUrl: String? = null,
     val webOrigins: List<String> = emptyList(),
     val additionalAccessTokenClaim: List<String> = emptyList()
-)
-
-data class ClientCreatedEvent(
-    val id: ClientId,
-    val identifier: ClientIdentifier
 )
