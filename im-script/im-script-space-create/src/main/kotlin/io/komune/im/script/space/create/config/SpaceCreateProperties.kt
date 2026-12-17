@@ -1,9 +1,7 @@
 package io.komune.im.script.space.create.config
 
-import io.komune.im.commons.model.ClientIdentifier
 import io.komune.im.commons.model.SpaceIdentifier
 import io.komune.im.script.core.config.properties.SpaceSettingsProperties
-import org.keycloak.events.EventType
 import org.slf4j.LoggerFactory
 
 data class SpaceCreateProperties(
@@ -35,22 +33,3 @@ data class SpaceCreateProperties(
             error("Identifier is required")
         }
 }
-
-data class ClientCredentials(
-    val clientId: ClientIdentifier?,
-    val clientSecret: String
-)
-
-data class AdminUserData(
-    val email: String,
-    val password: String?,
-    val username: String?,
-    val firstName: String?,
-    val lastName: String?
-)
-
-data class EventWebhookConfig(
-    val url: String,
-    val secret: String?,
-    val events: List<EventType>?
-)

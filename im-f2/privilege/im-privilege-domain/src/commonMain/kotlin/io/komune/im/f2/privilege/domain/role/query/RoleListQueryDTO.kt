@@ -1,11 +1,8 @@
 package io.komune.im.f2.privilege.domain.role.query
 
 import f2.dsl.fnc.F2Function
-import io.komune.im.f2.privilege.domain.role.model.Role
-import io.komune.im.f2.privilege.domain.role.model.RoleDTO
 import kotlin.js.JsExport
 import kotlin.js.JsName
-import kotlinx.serialization.Serializable
 
 /**
  * Get a list of roles.
@@ -28,34 +25,3 @@ interface RoleListQueryDTO {
      */
     val target: String?
 }
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class RoleListQuery(
-    override val target: String?
-): RoleListQueryDTO
-
-/**
- * @d2 result
- * @parent [RoleListFunction]
- */
-@JsExport
-@JsName("RoleListResultDTO")
-interface RoleListResultDTO {
-    /**
-     * Roles matching the filters.
-     */
-    val items: List<RoleDTO>
-}
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class RoleListResult(
-    override val items: List<Role>
-): RoleListResultDTO

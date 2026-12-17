@@ -179,14 +179,6 @@ export declare namespace ExceptionCodes {
         }
     }
 }
-export declare interface AddressDTO {
-    readonly street: string;
-    readonly postalCode: string;
-    readonly city: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.commons.model.AddressDTO": unique symbol;
-    };
-}
 export declare class Address implements AddressDTO {
     constructor(street: string, postalCode: string, city: string);
     get street(): string;
@@ -203,6 +195,14 @@ export declare namespace Address {
     namespace $metadata$ {
         const constructor: abstract new () => Address;
     }
+}
+export declare interface AddressDTO {
+    readonly street: string;
+    readonly postalCode: string;
+    readonly city: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.commons.model.AddressDTO": unique symbol;
+    };
 }
 export declare interface Command extends Message {
     readonly __doNotUseOrImplementIt: {
@@ -465,12 +465,6 @@ export declare namespace PagePagination {
         const constructor: abstract new () => PagePagination;
     }
 }
-export declare interface UserCoreDeleteCommandDTO extends Command {
-    readonly id: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.core.user.domain.command.UserCoreDeleteCommandDTO": unique symbol;
-    } & Command["__doNotUseOrImplementIt"];
-}
 export declare class UserCoreDeleteCommand implements UserCoreDeleteCommandDTO {
     constructor(id: string);
     get id(): string;
@@ -486,11 +480,11 @@ export declare namespace UserCoreDeleteCommand {
         const constructor: abstract new () => UserCoreDeleteCommand;
     }
 }
-export declare interface UserCoreDeletedEventDTO extends Event {
+export declare interface UserCoreDeleteCommandDTO extends Command {
     readonly id: string;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.core.user.domain.command.UserCoreDeletedEventDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.core.user.domain.command.UserCoreDeleteCommandDTO": unique symbol;
+    } & Command["__doNotUseOrImplementIt"];
 }
 export declare class UserCoreDeletedEvent implements UserCoreDeletedEventDTO {
     constructor(id: string);
@@ -506,4 +500,10 @@ export declare namespace UserCoreDeletedEvent {
     namespace $metadata$ {
         const constructor: abstract new () => UserCoreDeletedEvent;
     }
+}
+export declare interface UserCoreDeletedEventDTO extends Event {
+    readonly id: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.core.user.domain.command.UserCoreDeletedEventDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"];
 }

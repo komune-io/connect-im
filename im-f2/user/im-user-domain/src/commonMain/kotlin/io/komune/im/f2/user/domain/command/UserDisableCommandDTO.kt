@@ -1,12 +1,10 @@
 package io.komune.im.f2.user.domain.command
 
 import f2.dsl.cqrs.Command
-import f2.dsl.cqrs.Event
 import f2.dsl.fnc.F2Function
 import io.komune.im.commons.model.UserId
 import kotlin.js.JsExport
 import kotlin.js.JsName
-import kotlinx.serialization.Serializable
 
 /**
  * Disable a user.
@@ -49,36 +47,3 @@ interface UserDisableCommandDTO: Command {
      */
     val attributes: Map<String, String>?
 }
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class UserDisableCommand(
-    override val id: UserId,
-    override val disabledBy: UserId?,
-    override val anonymize: Boolean,
-    override val attributes: Map<String, String>?
-): UserDisableCommandDTO
-
-/**
- * @d2 command
- * @parent [UserDisableFunction]
- */
-@JsExport
-interface UserDisabledEventDTO: Event {
-    /**
-     * Id of the disabled user.
-     */
-    val id: UserId
-}
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class UserDisabledEvent(
-    override val id: UserId
-): UserDisabledEventDTO

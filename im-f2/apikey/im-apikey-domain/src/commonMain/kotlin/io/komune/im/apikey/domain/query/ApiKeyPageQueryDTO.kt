@@ -1,14 +1,10 @@
 package io.komune.im.apikey.domain.query
 
 import f2.dsl.cqrs.Query
-import f2.dsl.cqrs.page.PageDTO
 import f2.dsl.fnc.F2Function
-import io.komune.im.apikey.domain.model.ApiKey
-import io.komune.im.apikey.domain.model.ApiKeyDTO
 import io.komune.im.commons.model.OrganizationId
 import kotlin.js.JsExport
 import kotlin.js.JsName
-import kotlinx.serialization.Serializable
 
 /**
  * Get a page of apikeys.
@@ -63,48 +59,3 @@ interface ApiKeyPageQueryDTO : Query {
      */
     val offset: Int?
 }
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class ApiKeyPageQuery(
-    override val search: String? = null,
-    override val organizationId: OrganizationId? = null,
-    override val role: String? = null,
-    override val attributes: Map<String, String>? = null,
-    override val withDisabled: Boolean? = false,
-    override val limit: Int? = 10,
-    override val offset: Int? = 0
-) : ApiKeyPageQueryDTO
-
-/**
- * @d2 result
- * @parent [ApiKeyPageFunction]
- */
-@JsExport
-@JsName("ApiKeyPageResultDTO")
-interface ApiKeyPageResultDTO : PageDTO<ApiKeyDTO> {
-    /**
-     * List of apikeys satisfying the requesting filters.
-     * The size of the list is lesser or equal than the requested limit.
-     */
-    override val items: List<ApiKeyDTO>
-
-    /**
-     * The total amount of apikeys satisfying the requesting filters.
-     * @example 38
-     */
-    override val total: Int
-}
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class ApiKeyPageResult(
-    override val items: List<ApiKey>,
-    override val total: Int
-) : ApiKeyPageResultDTO

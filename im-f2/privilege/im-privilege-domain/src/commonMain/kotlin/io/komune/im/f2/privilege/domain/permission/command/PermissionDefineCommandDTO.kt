@@ -1,11 +1,9 @@
 package io.komune.im.f2.privilege.domain.permission.command
 
-import f2.dsl.cqrs.Event
 import f2.dsl.fnc.F2Function
 import io.komune.im.commons.model.FeatureIdentifier
 import io.komune.im.commons.model.PermissionIdentifier
 import kotlin.js.JsExport
-import kotlinx.serialization.Serializable
 
 /**
  * Create or update a permission.
@@ -36,35 +34,3 @@ interface PermissionDefineCommandDTO {
      */
     val features: List<List<FeatureIdentifier>>?
 }
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class PermissionDefineCommand(
-    override val identifier: PermissionIdentifier,
-    override val description: String,
-    override val features: List<List<FeatureIdentifier>>?
-): PermissionDefineCommandDTO
-
-/**
- * @d2 event
- * @parent [PermissionDefineFunction]
- */
-@JsExport
-interface PermissionDefinedEventDTO: Event {
-    /**
-     * Identifier of the created permission.
-     */
-    val identifier: PermissionIdentifier
-}
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class PermissionDefinedEvent(
-    override val identifier: PermissionIdentifier
-): PermissionDefinedEventDTO

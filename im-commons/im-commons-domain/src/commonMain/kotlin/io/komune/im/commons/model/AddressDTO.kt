@@ -2,7 +2,6 @@ package io.komune.im.commons.model
 
 import kotlin.js.JsExport
 import kotlin.js.JsName
-import kotlinx.serialization.Serializable
 
 /**
  * Representation of the address.
@@ -29,11 +28,3 @@ interface AddressDTO {
      */
     val city: String
 }
-
-@JsExport
-@Serializable
-data class Address(
-    override val street: String,
-    override val postalCode: String,
-    override val city: String
-): AddressDTO

@@ -16,17 +16,6 @@ import io.ktor.http.parametersOf
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 
-open class ClientJvm(
-    baseUrl: String,
-    httpClientBuilder: HttpClientBuilder = httpClientBuilder(),
-    generateBearerToken: suspend () -> String? = { null },
-) : Client(
-    baseUrl = baseUrl,
-    generateBearerToken = generateBearerToken,
-    httpClientBuilder = httpClientBuilder
-)
-
-
 open class Client(
     private val baseUrl: String,
     httpClientBuilder: HttpClientBuilder,

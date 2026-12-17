@@ -10,8 +10,10 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtAut
 import reactor.core.publisher.Mono
 
 const val AZP_CLAIM_NAME = "azp"
-private const val PREFERRED_USERNAME_CLAIM_NAME = "preferred_username"
-private const val ROLE_PREFIX = "ROLE_"
+
+internal const val PREFERRED_USERNAME_CLAIM_NAME = "preferred_username"
+
+internal const val ROLE_PREFIX = "ROLE_"
 
 object AuthenticationProvider {
     suspend fun getSecurityContext(): SecurityContext? = coroutineContext[ReactorContext.Key]
@@ -53,32 +55,4 @@ object AuthenticationProvider {
         ?.mapNotNull { granted -> granted.authority?.removePrefix(ROLE_PREFIX) }
         .orEmpty()
         .toTypedArray()
-}
-
-class TokenInfo(private val authentication: JwtAuthenticationToken?) {
-
-    fun getEmail(): String? = authentication?.token?.getClaimAsString("email")
-
-    fun getClientId(): String? = authentication?.token?.getClaimAsString("clientId")
-
-    fun getUsername(): String? = authentication?.token?.getClaimAsString(PREFERRED_USERNAME_CLAIM_NAME)
-
-    fun getGivenName(): String? = authentication?.token?.getClaimAsString(PREFERRED_USERNAME_CLAIM_NAME)
-
-    fun getFamilyName(): String? = authentication?.token?.getClaimAsString(PREFERRED_USERNAME_CLAIM_NAME)
-
-    fun getName(): String? = authentication?.token?.getClaimAsString(PREFERRED_USERNAME_CLAIM_NAME)
-
-    fun getOrganizationId(): String? = authentication?.token?.getClaimAsString("memberOf")
-
-    fun getUserId(): String? = authentication?.token?.getClaimAsString(PREFERRED_USERNAME_CLAIM_NAME)
-
-    fun getAcr(): String? = authentication?.token?.getClaimAsString("acr")
-
-    fun getRoles() = authentication
-        ?.authorities
-        ?.mapNotNull { granted -> granted.authority?.removePrefix(ROLE_PREFIX) }
-        .orEmpty()
-        .toTypedArray()
-
 }

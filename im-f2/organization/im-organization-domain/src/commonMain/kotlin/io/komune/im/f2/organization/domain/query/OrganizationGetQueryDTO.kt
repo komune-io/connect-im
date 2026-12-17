@@ -1,13 +1,9 @@
 package io.komune.im.f2.organization.domain.query
 
-import f2.dsl.cqrs.Event
 import f2.dsl.cqrs.Query
 import f2.dsl.fnc.F2Function
 import io.komune.im.commons.model.OrganizationId
-import io.komune.im.f2.organization.domain.model.Organization
-import io.komune.im.f2.organization.domain.model.OrganizationDTO
 import kotlin.js.JsExport
-import kotlinx.serialization.Serializable
 
 /**
  * Get an organization by ID.
@@ -28,33 +24,3 @@ interface OrganizationGetQueryDTO: Query {
      */
     val id: OrganizationId
 }
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class OrganizationGetQuery(
-    override val id: OrganizationId
-): OrganizationGetQueryDTO
-
-/**
- * @d2 result
- * @parent [OrganizationGetFunction]
- */
-@JsExport
-interface OrganizationGetResultDTO: Event {
-    /**
-     * The organization matching the given id, or null if it does not exist.
-     */
-    val item: OrganizationDTO?
-}
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class OrganizationGetResult(
-    override val item: Organization?
-): OrganizationGetResultDTO

@@ -4,7 +4,6 @@ import f2.dsl.cqrs.page.OffsetPagination
 import f2.dsl.cqrs.page.PageDTO
 import f2.dsl.cqrs.page.map
 import io.komune.im.commons.model.OrganizationId
-import io.komune.im.commons.model.RoleIdentifier
 import io.komune.im.core.organization.api.OrganizationCoreFilter
 import io.komune.im.core.organization.api.OrganizationCoreFinderService
 import io.komune.im.core.organization.domain.model.OrganizationModel
@@ -82,12 +81,3 @@ class OrganizationFinderService(
         getRole = privilegeFinderService::getRole
     )
 }
-
-/** What [OrganizationFinderService.page] keeps; a null criterion keeps everything. */
-data class OrganizationFilter(
-    val name: String? = null,
-    val roles: Collection<RoleIdentifier>? = null,
-    val attributes: Map<String, String>? = null,
-    val status: Collection<OrganizationStatus>? = null,
-    val isDisabledIncluded: Boolean = false,
-)

@@ -1,16 +1,12 @@
 package io.komune.im.f2.user.domain.command
 
 import f2.dsl.cqrs.Command
-import f2.dsl.cqrs.Event
 import f2.dsl.fnc.F2Function
-import io.komune.im.commons.model.Address
 import io.komune.im.commons.model.AddressDTO
 import io.komune.im.commons.model.OrganizationId
 import io.komune.im.commons.model.RoleIdentifier
-import io.komune.im.commons.model.UserId
 import kotlin.js.JsExport
 import kotlin.js.JsName
-import kotlinx.serialization.Serializable
 
 /**
  * Create a new user.
@@ -106,45 +102,3 @@ interface UserCreateCommandDTO: Command {
      */
     val sendVerifyEmail: Boolean
 }
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class UserCreateCommand(
-    override val email: String,
-    override val password: String? = null,
-    override val givenName: String,
-    override val familyName: String,
-    override val address: Address? = null,
-    override val phone: String? = null,
-    override val roles: List<RoleIdentifier>,
-    override val memberOf: OrganizationId? = null,
-    override val attributes: Map<String, String>? = null,
-    override val isEmailVerified: Boolean = false,
-    override val isPasswordTemporary: Boolean = false,
-    override val sendResetPassword: Boolean = false,
-    override val sendVerifyEmail: Boolean = true
-): UserCreateCommandDTO
-
-/**
- * @d2 event
- * @parent [UserCreateFunction]
- */
-@JsExport
-interface UserCreatedEventDTO: Event {
-    /**
-     * Id of the created user.
-     */
-    val id: UserId
-}
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class UserCreatedEvent(
-    override val id: UserId
-): UserCreatedEventDTO

@@ -6,7 +6,3 @@ data class UserCoreDisableCommand(
     val id: UserId,
     val disabledBy: UserId
 )
-
-data class UserCoreDisabledEvent(
-    val id: UserId
-)

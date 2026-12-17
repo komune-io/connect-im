@@ -17,7 +17,3 @@ data class UserCoreDefineCommand(
     val isPasswordTemporary: Boolean = false,
     val isApiKey: Boolean = false
 )
-
-data class UserCoreDefinedEvent(
-    val id: UserId
-)

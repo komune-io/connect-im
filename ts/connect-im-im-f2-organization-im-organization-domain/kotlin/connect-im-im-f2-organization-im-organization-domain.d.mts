@@ -332,12 +332,6 @@ export declare namespace PagePagination {
         const constructor: abstract new () => PagePagination;
     }
 }
-export declare interface OrganizationCoreDeleteCommandDTO extends Command {
-    readonly id: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.core.organization.domain.command.OrganizationCoreDeleteCommandDTO": unique symbol;
-    } & Command["__doNotUseOrImplementIt"];
-}
 export declare class OrganizationCoreDeleteCommand implements OrganizationCoreDeleteCommandDTO {
     constructor(id: string);
     get id(): string;
@@ -353,11 +347,11 @@ export declare namespace OrganizationCoreDeleteCommand {
         const constructor: abstract new () => OrganizationCoreDeleteCommand;
     }
 }
-export declare interface OrganizationCoreDeletedEventDTO extends Event {
+export declare interface OrganizationCoreDeleteCommandDTO extends Command {
     readonly id: string;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.core.organization.domain.command.OrganizationCoreDeletedEventDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.core.organization.domain.command.OrganizationCoreDeleteCommandDTO": unique symbol;
+    } & Command["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationCoreDeletedEvent implements OrganizationCoreDeletedEventDTO {
     constructor(id: string);
@@ -373,6 +367,12 @@ export declare namespace OrganizationCoreDeletedEvent {
     namespace $metadata$ {
         const constructor: abstract new () => OrganizationCoreDeletedEvent;
     }
+}
+export declare interface OrganizationCoreDeletedEventDTO extends Event {
+    readonly id: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.core.organization.domain.command.OrganizationCoreDeletedEventDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"];
 }
 export declare interface AuthedUserDTO {
     readonly id: string;
@@ -482,14 +482,6 @@ export declare namespace ExceptionCodes {
         }
     }
 }
-export declare interface AddressDTO {
-    readonly street: string;
-    readonly postalCode: string;
-    readonly city: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.commons.model.AddressDTO": unique symbol;
-    };
-}
 export declare class Address implements AddressDTO {
     constructor(street: string, postalCode: string, city: string);
     get street(): string;
@@ -506,6 +498,14 @@ export declare namespace Address {
     namespace $metadata$ {
         const constructor: abstract new () => Address;
     }
+}
+export declare interface AddressDTO {
+    readonly street: string;
+    readonly postalCode: string;
+    readonly city: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.commons.model.AddressDTO": unique symbol;
+    };
 }
 export declare abstract class PrivilegePolicies {
     static readonly getInstance: () => typeof PrivilegePolicies.$metadata$.type;
@@ -525,13 +525,6 @@ export declare namespace PrivilegePolicies {
         }
     }
 }
-export declare interface FeatureDefineCommandDTO {
-    readonly identifier: string;
-    readonly description: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.feature.command.FeatureDefineCommandDTO": unique symbol;
-    };
-}
 export declare class FeatureDefineCommand implements FeatureDefineCommandDTO {
     constructor(identifier: string, description: string);
     get identifier(): string;
@@ -548,11 +541,12 @@ export declare namespace FeatureDefineCommand {
         const constructor: abstract new () => FeatureDefineCommand;
     }
 }
-export declare interface FeatureDefinedEventDTO extends Event {
+export declare interface FeatureDefineCommandDTO {
     readonly identifier: string;
+    readonly description: string;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.feature.command.FeatureDefinedEventDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.f2.privilege.domain.feature.command.FeatureDefineCommandDTO": unique symbol;
+    };
 }
 export declare class FeatureDefinedEvent implements FeatureDefinedEventDTO {
     constructor(identifier: string);
@@ -569,14 +563,11 @@ export declare namespace FeatureDefinedEvent {
         const constructor: abstract new () => FeatureDefinedEvent;
     }
 }
-export declare interface FeatureDTO extends PrivilegeDTO {
-    readonly id: string;
-    readonly type: string;
+export declare interface FeatureDefinedEventDTO extends Event {
     readonly identifier: string;
-    readonly description: string;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.feature.model.FeatureDTO": unique symbol;
-    } & PrivilegeDTO["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.f2.privilege.domain.feature.command.FeatureDefinedEventDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"];
 }
 export declare class Feature implements FeatureDTO {
     constructor(id: string, identifier: string, description: string, type?: string);
@@ -596,11 +587,14 @@ export declare namespace Feature {
         const constructor: abstract new () => Feature;
     }
 }
-export declare interface FeatureGetQueryDTO {
+export declare interface FeatureDTO extends PrivilegeDTO {
+    readonly id: string;
+    readonly type: string;
     readonly identifier: string;
+    readonly description: string;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.feature.query.FeatureGetQueryDTO": unique symbol;
-    };
+        readonly "io.komune.im.f2.privilege.domain.feature.model.FeatureDTO": unique symbol;
+    } & PrivilegeDTO["__doNotUseOrImplementIt"];
 }
 export declare class FeatureGetQuery implements FeatureGetQueryDTO {
     constructor(identifier: string);
@@ -617,10 +611,10 @@ export declare namespace FeatureGetQuery {
         const constructor: abstract new () => FeatureGetQuery;
     }
 }
-export declare interface FeatureGetResultDTO {
-    readonly item: Nullable<FeatureDTO>;
+export declare interface FeatureGetQueryDTO {
+    readonly identifier: string;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.feature.query.FeatureGetResultDTO": unique symbol;
+        readonly "io.komune.im.f2.privilege.domain.feature.query.FeatureGetQueryDTO": unique symbol;
     };
 }
 export declare class FeatureGetResult implements FeatureGetResultDTO {
@@ -638,9 +632,10 @@ export declare namespace FeatureGetResult {
         const constructor: abstract new () => FeatureGetResult;
     }
 }
-export declare interface FeatureListQueryDTO {
+export declare interface FeatureGetResultDTO {
+    readonly item: Nullable<FeatureDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.feature.query.FeatureListQueryDTO": unique symbol;
+        readonly "io.komune.im.f2.privilege.domain.feature.query.FeatureGetResultDTO": unique symbol;
     };
 }
 export declare class FeatureListQuery implements FeatureListQueryDTO {
@@ -653,10 +648,9 @@ export declare namespace FeatureListQuery {
         const constructor: abstract new () => FeatureListQuery;
     }
 }
-export declare interface FeatureListResultDTO {
-    readonly items: KtList<FeatureDTO>;
+export declare interface FeatureListQueryDTO {
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.feature.query.FeatureListResultDTO": unique symbol;
+        readonly "io.komune.im.f2.privilege.domain.feature.query.FeatureListQueryDTO": unique symbol;
     };
 }
 export declare class FeatureListResult implements FeatureListResultDTO {
@@ -674,6 +668,12 @@ export declare namespace FeatureListResult {
         const constructor: abstract new () => FeatureListResult;
     }
 }
+export declare interface FeatureListResultDTO {
+    readonly items: KtList<FeatureDTO>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.feature.query.FeatureListResultDTO": unique symbol;
+    };
+}
 export declare interface PrivilegeDTO {
     readonly id: string;
     readonly identifier: string;
@@ -681,14 +681,6 @@ export declare interface PrivilegeDTO {
     readonly type: string;
     readonly __doNotUseOrImplementIt: {
         readonly "io.komune.im.f2.privilege.domain.model.PrivilegeDTO": unique symbol;
-    };
-}
-export declare interface PermissionDefineCommandDTO {
-    readonly identifier: string;
-    readonly description: string;
-    readonly features: Nullable<KtList<KtList<string>>>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.permission.command.PermissionDefineCommandDTO": unique symbol;
     };
 }
 export declare class PermissionDefineCommand implements PermissionDefineCommandDTO {
@@ -708,11 +700,13 @@ export declare namespace PermissionDefineCommand {
         const constructor: abstract new () => PermissionDefineCommand;
     }
 }
-export declare interface PermissionDefinedEventDTO extends Event {
+export declare interface PermissionDefineCommandDTO {
     readonly identifier: string;
+    readonly description: string;
+    readonly features: Nullable<KtList<KtList<string>>>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.permission.command.PermissionDefinedEventDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.f2.privilege.domain.permission.command.PermissionDefineCommandDTO": unique symbol;
+    };
 }
 export declare class PermissionDefinedEvent implements PermissionDefinedEventDTO {
     constructor(identifier: string);
@@ -729,15 +723,11 @@ export declare namespace PermissionDefinedEvent {
         const constructor: abstract new () => PermissionDefinedEvent;
     }
 }
-export declare interface PermissionDTO extends PrivilegeDTO {
-    readonly id: string;
-    readonly type: string;
+export declare interface PermissionDefinedEventDTO extends Event {
     readonly identifier: string;
-    readonly description: string;
-    readonly features: Nullable<KtList<KtList<string>>>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.permission.model.PermissionDTO": unique symbol;
-    } & PrivilegeDTO["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.f2.privilege.domain.permission.command.PermissionDefinedEventDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"];
 }
 export declare class Permission implements PermissionDTO {
     constructor(id: string, identifier: string, description: string, features: Nullable<KtList<KtList<string>>>, type?: string);
@@ -758,11 +748,15 @@ export declare namespace Permission {
         const constructor: abstract new () => Permission;
     }
 }
-export declare interface PermissionGetQueryDTO {
+export declare interface PermissionDTO extends PrivilegeDTO {
+    readonly id: string;
+    readonly type: string;
     readonly identifier: string;
+    readonly description: string;
+    readonly features: Nullable<KtList<KtList<string>>>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.permission.query.PermissionGetQueryDTO": unique symbol;
-    };
+        readonly "io.komune.im.f2.privilege.domain.permission.model.PermissionDTO": unique symbol;
+    } & PrivilegeDTO["__doNotUseOrImplementIt"];
 }
 export declare class PermissionGetQuery implements PermissionGetQueryDTO {
     constructor(identifier: string);
@@ -779,10 +773,10 @@ export declare namespace PermissionGetQuery {
         const constructor: abstract new () => PermissionGetQuery;
     }
 }
-export declare interface PermissionGetResultDTO {
-    readonly item: Nullable<PermissionDTO>;
+export declare interface PermissionGetQueryDTO {
+    readonly identifier: string;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.permission.query.PermissionGetResultDTO": unique symbol;
+        readonly "io.komune.im.f2.privilege.domain.permission.query.PermissionGetQueryDTO": unique symbol;
     };
 }
 export declare class PermissionGetResult implements PermissionGetResultDTO {
@@ -800,9 +794,10 @@ export declare namespace PermissionGetResult {
         const constructor: abstract new () => PermissionGetResult;
     }
 }
-export declare interface PermissionListQueryDTO {
+export declare interface PermissionGetResultDTO {
+    readonly item: Nullable<PermissionDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.permission.query.PermissionListQueryDTO": unique symbol;
+        readonly "io.komune.im.f2.privilege.domain.permission.query.PermissionGetResultDTO": unique symbol;
     };
 }
 export declare class PermissionListQuery implements PermissionListQueryDTO {
@@ -815,10 +810,9 @@ export declare namespace PermissionListQuery {
         const constructor: abstract new () => PermissionListQuery;
     }
 }
-export declare interface PermissionListResultDTO {
-    readonly items: KtList<PermissionDTO>;
+export declare interface PermissionListQueryDTO {
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.permission.query.PermissionListResultDTO": unique symbol;
+        readonly "io.komune.im.f2.privilege.domain.permission.query.PermissionListQueryDTO": unique symbol;
     };
 }
 export declare class PermissionListResult implements PermissionListResultDTO {
@@ -836,15 +830,10 @@ export declare namespace PermissionListResult {
         const constructor: abstract new () => PermissionListResult;
     }
 }
-export declare interface RoleDefineCommandDTO {
-    readonly identifier: string;
-    readonly description: string;
-    readonly targets: KtList<string>;
-    readonly locale: KtMap<string, string>;
-    readonly bindings: Nullable<KtMap<string, KtList<string>>>;
-    readonly permissions: Nullable<KtList<string>>;
+export declare interface PermissionListResultDTO {
+    readonly items: KtList<PermissionDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.role.command.RoleDefineCommandDTO": unique symbol;
+        readonly "io.komune.im.f2.privilege.domain.permission.query.PermissionListResultDTO": unique symbol;
     };
 }
 export declare class RoleDefineCommand implements RoleDefineCommandDTO {
@@ -867,11 +856,16 @@ export declare namespace RoleDefineCommand {
         const constructor: abstract new () => RoleDefineCommand;
     }
 }
-export declare interface RoleDefinedEventDTO extends Event {
+export declare interface RoleDefineCommandDTO {
     readonly identifier: string;
+    readonly description: string;
+    readonly targets: KtList<string>;
+    readonly locale: KtMap<string, string>;
+    readonly bindings: Nullable<KtMap<string, KtList<string>>>;
+    readonly permissions: Nullable<KtList<string>>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.role.command.RoleDefinedEventDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.f2.privilege.domain.role.command.RoleDefineCommandDTO": unique symbol;
+    };
 }
 export declare class RoleDefinedEvent implements RoleDefinedEventDTO {
     constructor(identifier: string);
@@ -888,18 +882,11 @@ export declare namespace RoleDefinedEvent {
         const constructor: abstract new () => RoleDefinedEvent;
     }
 }
-export declare interface RoleDTO extends PrivilegeDTO {
-    readonly id: string;
-    readonly type: string;
+export declare interface RoleDefinedEventDTO extends Event {
     readonly identifier: string;
-    readonly description: string;
-    readonly targets: KtList<string>;
-    readonly locale: KtMap<string, string>;
-    readonly bindings: KtMap<string, KtList<RoleDTO>>;
-    readonly permissions: KtList<string>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.role.model.RoleDTO": unique symbol;
-    } & PrivilegeDTO["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.f2.privilege.domain.role.command.RoleDefinedEventDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"];
 }
 export declare class Role implements RoleDTO {
     constructor(id: string, identifier: string, description: string, targets: KtList<string>, locale: KtMap<string, string>, bindings: KtMap<string, KtList<Role>>, permissions: KtList<string>, type?: string);
@@ -923,6 +910,19 @@ export declare namespace Role {
         const constructor: abstract new () => Role;
     }
 }
+export declare interface RoleDTO extends PrivilegeDTO {
+    readonly id: string;
+    readonly type: string;
+    readonly identifier: string;
+    readonly description: string;
+    readonly targets: KtList<string>;
+    readonly locale: KtMap<string, string>;
+    readonly bindings: KtMap<string, KtList<RoleDTO>>;
+    readonly permissions: KtList<string>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.role.model.RoleDTO": unique symbol;
+    } & PrivilegeDTO["__doNotUseOrImplementIt"];
+}
 export declare abstract class RoleTargetValues {
     static readonly getInstance: () => typeof RoleTargetValues.$metadata$.type;
     private constructor();
@@ -941,12 +941,6 @@ export declare namespace RoleTargetValues {
         }
     }
 }
-export declare interface RoleGetQueryDTO {
-    readonly identifier: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.role.query.RoleGetQueryDTO": unique symbol;
-    };
-}
 export declare class RoleGetQuery implements RoleGetQueryDTO {
     constructor(identifier: string);
     get identifier(): string;
@@ -962,10 +956,10 @@ export declare namespace RoleGetQuery {
         const constructor: abstract new () => RoleGetQuery;
     }
 }
-export declare interface RoleGetResultDTO {
-    readonly item: Nullable<RoleDTO>;
+export declare interface RoleGetQueryDTO {
+    readonly identifier: string;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.role.query.RoleGetResultDTO": unique symbol;
+        readonly "io.komune.im.f2.privilege.domain.role.query.RoleGetQueryDTO": unique symbol;
     };
 }
 export declare class RoleGetResult implements RoleGetResultDTO {
@@ -983,10 +977,10 @@ export declare namespace RoleGetResult {
         const constructor: abstract new () => RoleGetResult;
     }
 }
-export declare interface RoleListQueryDTO {
-    readonly target: Nullable<string>;
+export declare interface RoleGetResultDTO {
+    readonly item: Nullable<RoleDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.role.query.RoleListQueryDTO": unique symbol;
+        readonly "io.komune.im.f2.privilege.domain.role.query.RoleGetResultDTO": unique symbol;
     };
 }
 export declare class RoleListQuery implements RoleListQueryDTO {
@@ -1004,10 +998,10 @@ export declare namespace RoleListQuery {
         const constructor: abstract new () => RoleListQuery;
     }
 }
-export declare interface RoleListResultDTO {
-    readonly items: KtList<RoleDTO>;
+export declare interface RoleListQueryDTO {
+    readonly target: Nullable<string>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.role.query.RoleListResultDTO": unique symbol;
+        readonly "io.komune.im.f2.privilege.domain.role.query.RoleListQueryDTO": unique symbol;
     };
 }
 export declare class RoleListResult implements RoleListResultDTO {
@@ -1025,19 +1019,11 @@ export declare namespace RoleListResult {
         const constructor: abstract new () => RoleListResult;
     }
 }
-export declare interface OrganizationCreateCommandDTO extends Command {
-    readonly siret: Nullable<string>;
-    readonly name: string;
-    readonly description: Nullable<string>;
-    readonly address: Nullable<AddressDTO>;
-    readonly website: Nullable<string>;
-    readonly roles: Nullable<KtList<string>>;
-    readonly parentOrganizationId: Nullable<string>;
-    readonly attributes: Nullable<KtMap<string, string>>;
-    readonly status: Nullable<string>;
+export declare interface RoleListResultDTO {
+    readonly items: KtList<RoleDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.command.OrganizationCreateCommandDTO": unique symbol;
-    } & Command["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.f2.privilege.domain.role.query.RoleListResultDTO": unique symbol;
+    };
 }
 export declare class OrganizationCreateCommand implements OrganizationCreateCommandDTO {
     constructor(siret: Nullable<string> | undefined, name: string, description?: Nullable<string>, address?: Nullable<Address>, website?: Nullable<string>, roles?: Nullable<KtList<string>>, parentOrganizationId?: Nullable<string>, attributes?: Nullable<KtMap<string, string>>, status?: string);
@@ -1062,12 +1048,19 @@ export declare namespace OrganizationCreateCommand {
         const constructor: abstract new () => OrganizationCreateCommand;
     }
 }
-export declare interface OrganizationCreatedEventDTO extends Event {
-    readonly id: string;
-    readonly parentOrganization: Nullable<string>;
+export declare interface OrganizationCreateCommandDTO extends Command {
+    readonly siret: Nullable<string>;
+    readonly name: string;
+    readonly description: Nullable<string>;
+    readonly address: Nullable<AddressDTO>;
+    readonly website: Nullable<string>;
+    readonly roles: Nullable<KtList<string>>;
+    readonly parentOrganizationId: Nullable<string>;
+    readonly attributes: Nullable<KtMap<string, string>>;
+    readonly status: Nullable<string>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.command.OrganizationCreatedEventDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.f2.organization.domain.command.OrganizationCreateCommandDTO": unique symbol;
+    } & Command["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationCreatedEvent implements OrganizationCreatedEventDTO {
     constructor(id: string, parentOrganization?: Nullable<string>);
@@ -1085,6 +1078,13 @@ export declare namespace OrganizationCreatedEvent {
         const constructor: abstract new () => OrganizationCreatedEvent;
     }
 }
+export declare interface OrganizationCreatedEventDTO extends Event {
+    readonly id: string;
+    readonly parentOrganization: Nullable<string>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.organization.domain.command.OrganizationCreatedEventDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"];
+}
 export declare interface OrganizationDeleteCommandDTO extends OrganizationCoreDeleteCommandDTO {
     readonly __doNotUseOrImplementIt: {
         readonly "io.komune.im.f2.organization.domain.command.OrganizationDeleteCommandDTO": unique symbol;
@@ -1094,16 +1094,6 @@ export declare interface OrganizationDeletedEventDTO extends OrganizationCoreDel
     readonly __doNotUseOrImplementIt: {
         readonly "io.komune.im.f2.organization.domain.command.OrganizationDeletedEventDTO": unique symbol;
     } & OrganizationCoreDeletedEventDTO["__doNotUseOrImplementIt"];
-}
-export declare interface OrganizationDisableCommandDTO extends Command {
-    readonly id: string;
-    readonly disabledBy: Nullable<string>;
-    readonly anonymize: boolean;
-    readonly attributes: Nullable<KtMap<string, string>>;
-    readonly userAttributes: Nullable<KtMap<string, string>>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.command.OrganizationDisableCommandDTO": unique symbol;
-    } & Command["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationDisableCommand implements OrganizationDisableCommandDTO {
     constructor(id: string, disabledBy: Nullable<string>, anonymize: boolean, attributes: Nullable<KtMap<string, string>>, userAttributes: Nullable<KtMap<string, string>>);
@@ -1124,12 +1114,15 @@ export declare namespace OrganizationDisableCommand {
         const constructor: abstract new () => OrganizationDisableCommand;
     }
 }
-export declare interface OrganizationDisabledEventDTO extends Event {
+export declare interface OrganizationDisableCommandDTO extends Command {
     readonly id: string;
-    readonly userIds: KtList<string>;
+    readonly disabledBy: Nullable<string>;
+    readonly anonymize: boolean;
+    readonly attributes: Nullable<KtMap<string, string>>;
+    readonly userAttributes: Nullable<KtMap<string, string>>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.command.OrganizationDisabledEventDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.f2.organization.domain.command.OrganizationDisableCommandDTO": unique symbol;
+    } & Command["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationDisabledEvent implements OrganizationDisabledEventDTO {
     constructor(id: string, userIds: KtList<string>);
@@ -1147,18 +1140,12 @@ export declare namespace OrganizationDisabledEvent {
         const constructor: abstract new () => OrganizationDisabledEvent;
     }
 }
-export declare interface OrganizationUpdateCommandDTO extends Command {
+export declare interface OrganizationDisabledEventDTO extends Event {
     readonly id: string;
-    readonly name: string;
-    readonly description: Nullable<string>;
-    readonly address: Nullable<AddressDTO>;
-    readonly website: Nullable<string>;
-    readonly roles: Nullable<KtList<string>>;
-    readonly attributes: Nullable<KtMap<string, string>>;
-    readonly status: Nullable<string>;
+    readonly userIds: KtList<string>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.command.OrganizationUpdateCommandDTO": unique symbol;
-    } & Command["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.f2.organization.domain.command.OrganizationDisabledEventDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationUpdateCommand implements OrganizationUpdateCommandDTO {
     constructor(id: string, name: string, description: Nullable<string>, address: Nullable<Address>, website: Nullable<string>, roles: Nullable<KtList<string>>, attributes: Nullable<KtMap<string, string>>, status: Nullable<string>);
@@ -1182,11 +1169,18 @@ export declare namespace OrganizationUpdateCommand {
         const constructor: abstract new () => OrganizationUpdateCommand;
     }
 }
-export declare interface OrganizationUpdatedResultDTO extends Event {
+export declare interface OrganizationUpdateCommandDTO extends Command {
     readonly id: string;
+    readonly name: string;
+    readonly description: Nullable<string>;
+    readonly address: Nullable<AddressDTO>;
+    readonly website: Nullable<string>;
+    readonly roles: Nullable<KtList<string>>;
+    readonly attributes: Nullable<KtMap<string, string>>;
+    readonly status: Nullable<string>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.command.OrganizationUpdatedResultDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.f2.organization.domain.command.OrganizationUpdateCommandDTO": unique symbol;
+    } & Command["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationUpdatedResult implements OrganizationUpdatedResultDTO {
     constructor(id: string);
@@ -1203,6 +1197,12 @@ export declare namespace OrganizationUpdatedResult {
         const constructor: abstract new () => OrganizationUpdatedResult;
     }
 }
+export declare interface OrganizationUpdatedResultDTO extends Event {
+    readonly id: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.organization.domain.command.OrganizationUpdatedResultDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"];
+}
 export declare interface OrganizationUploadLogoCommandDTO extends Command {
     readonly id: string;
     readonly __doNotUseOrImplementIt: {
@@ -1215,25 +1215,6 @@ export declare interface OrganizationUploadedLogoEventDTO extends Event {
     readonly __doNotUseOrImplementIt: {
         readonly "io.komune.im.f2.organization.domain.command.OrganizationUploadedLogoEventDTO": unique symbol;
     } & Event["__doNotUseOrImplementIt"];
-}
-export declare interface OrganizationDTO {
-    readonly id: string;
-    readonly siret: Nullable<string>;
-    readonly name: string;
-    readonly description: Nullable<string>;
-    readonly address: Nullable<AddressDTO>;
-    readonly website: Nullable<string>;
-    readonly attributes: KtMap<string, string>;
-    readonly roles: KtList<RoleDTO>;
-    readonly logo: Nullable<string>;
-    readonly enabled: boolean;
-    readonly status: string;
-    readonly disabledBy: Nullable<string>;
-    readonly creationDate: bigint;
-    readonly disabledDate: Nullable<bigint>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.model.OrganizationDTO": unique symbol;
-    };
 }
 export declare class Organization implements OrganizationDTO {
     constructor(id: string, siret: Nullable<string>, name: string, description: Nullable<string>, address: Nullable<Address>, website: Nullable<string>, attributes: KtMap<string, string>, roles: KtList<Role>, logo: Nullable<string>, status: string, enabled: boolean, disabledBy: Nullable<string>, creationDate: bigint, disabledDate: Nullable<bigint>);
@@ -1263,12 +1244,23 @@ export declare namespace Organization {
         const constructor: abstract new () => Organization;
     }
 }
-export declare interface OrganizationRefDTO {
+export declare interface OrganizationDTO {
     readonly id: string;
+    readonly siret: Nullable<string>;
     readonly name: string;
-    readonly roles: KtList<string>;
+    readonly description: Nullable<string>;
+    readonly address: Nullable<AddressDTO>;
+    readonly website: Nullable<string>;
+    readonly attributes: KtMap<string, string>;
+    readonly roles: KtList<RoleDTO>;
+    readonly logo: Nullable<string>;
+    readonly enabled: boolean;
+    readonly status: string;
+    readonly disabledBy: Nullable<string>;
+    readonly creationDate: bigint;
+    readonly disabledDate: Nullable<bigint>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.model.OrganizationRefDTO": unique symbol;
+        readonly "io.komune.im.f2.organization.domain.model.OrganizationDTO": unique symbol;
     };
 }
 export declare class OrganizationRef implements OrganizationRefDTO {
@@ -1287,6 +1279,14 @@ export declare namespace OrganizationRef {
     namespace $metadata$ {
         const constructor: abstract new () => OrganizationRef;
     }
+}
+export declare interface OrganizationRefDTO {
+    readonly id: string;
+    readonly name: string;
+    readonly roles: KtList<string>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.organization.domain.model.OrganizationRefDTO": unique symbol;
+    };
 }
 export declare abstract class OrganizationStatusValues {
     static readonly getInstance: () => typeof OrganizationStatusValues.$metadata$.type;
@@ -1329,12 +1329,6 @@ export declare namespace OrganizationPolicies {
         }
     }
 }
-export declare interface OrganizationGetFromInseeQueryDTO extends Query {
-    readonly siret: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.query.OrganizationGetFromInseeQueryDTO": unique symbol;
-    } & Query["__doNotUseOrImplementIt"];
-}
 export declare class OrganizationGetFromInseeQuery implements OrganizationGetFromInseeQueryDTO {
     constructor(siret: string);
     get siret(): string;
@@ -1350,11 +1344,11 @@ export declare namespace OrganizationGetFromInseeQuery {
         const constructor: abstract new () => OrganizationGetFromInseeQuery;
     }
 }
-export declare interface OrganizationGetFromInseeResultDTO extends Event {
-    readonly item: Nullable<OrganizationDTO>;
+export declare interface OrganizationGetFromInseeQueryDTO extends Query {
+    readonly siret: string;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.query.OrganizationGetFromInseeResultDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.f2.organization.domain.query.OrganizationGetFromInseeQueryDTO": unique symbol;
+    } & Query["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationGetFromInseeResult implements OrganizationGetFromInseeResultDTO {
     constructor(item: Nullable<Organization>);
@@ -1371,11 +1365,11 @@ export declare namespace OrganizationGetFromInseeResult {
         const constructor: abstract new () => OrganizationGetFromInseeResult;
     }
 }
-export declare interface OrganizationGetQueryDTO extends Query {
-    readonly id: string;
+export declare interface OrganizationGetFromInseeResultDTO extends Event {
+    readonly item: Nullable<OrganizationDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.query.OrganizationGetQueryDTO": unique symbol;
-    } & Query["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.f2.organization.domain.query.OrganizationGetFromInseeResultDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationGetQuery implements OrganizationGetQueryDTO {
     constructor(id: string);
@@ -1392,11 +1386,11 @@ export declare namespace OrganizationGetQuery {
         const constructor: abstract new () => OrganizationGetQuery;
     }
 }
-export declare interface OrganizationGetResultDTO extends Event {
-    readonly item: Nullable<OrganizationDTO>;
+export declare interface OrganizationGetQueryDTO extends Query {
+    readonly id: string;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.query.OrganizationGetResultDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.f2.organization.domain.query.OrganizationGetQueryDTO": unique symbol;
+    } & Query["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationGetResult implements OrganizationGetResultDTO {
     constructor(item: Nullable<Organization>);
@@ -1413,18 +1407,11 @@ export declare namespace OrganizationGetResult {
         const constructor: abstract new () => OrganizationGetResult;
     }
 }
-export declare interface OrganizationPageQueryDTO extends Query {
-    readonly name: Nullable<string>;
-    readonly role: Nullable<string>;
-    readonly roles: Nullable<KtList<string>>;
-    readonly attributes: Nullable<KtMap<string, string>>;
-    readonly status: Nullable<KtList<string>>;
-    readonly withDisabled: Nullable<boolean>;
-    readonly offset: Nullable<number>;
-    readonly limit: Nullable<number>;
+export declare interface OrganizationGetResultDTO extends Event {
+    readonly item: Nullable<OrganizationDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.query.OrganizationPageQueryDTO": unique symbol;
-    } & Query["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.f2.organization.domain.query.OrganizationGetResultDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationPageQuery implements OrganizationPageQueryDTO {
     constructor(name: Nullable<string> | undefined, role: Nullable<string> | undefined, attributes: Nullable<KtMap<string, string>> | undefined, status: Nullable<KtList<string>> | undefined, withDisabled: Nullable<boolean> | undefined, offset: Nullable<number>, limit: Nullable<number>, roles?: Nullable<KtList<string>>);
@@ -1448,12 +1435,18 @@ export declare namespace OrganizationPageQuery {
         const constructor: abstract new () => OrganizationPageQuery;
     }
 }
-export declare interface OrganizationPageResultDTO extends PageDTO<OrganizationDTO> {
-    readonly items: KtList<OrganizationDTO>;
-    readonly total: number;
+export declare interface OrganizationPageQueryDTO extends Query {
+    readonly name: Nullable<string>;
+    readonly role: Nullable<string>;
+    readonly roles: Nullable<KtList<string>>;
+    readonly attributes: Nullable<KtMap<string, string>>;
+    readonly status: Nullable<KtList<string>>;
+    readonly withDisabled: Nullable<boolean>;
+    readonly offset: Nullable<number>;
+    readonly limit: Nullable<number>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.query.OrganizationPageResultDTO": unique symbol;
-    } & PageDTO<unknown>["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.f2.organization.domain.query.OrganizationPageQueryDTO": unique symbol;
+    } & Query["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationPageResult implements OrganizationPageResultDTO {
     constructor(items: KtList<Organization>, total: number);
@@ -1471,11 +1464,12 @@ export declare namespace OrganizationPageResult {
         const constructor: abstract new () => OrganizationPageResult;
     }
 }
-export declare interface OrganizationRefGetQueryDTO extends Query {
-    readonly id: string;
+export declare interface OrganizationPageResultDTO extends PageDTO<OrganizationDTO> {
+    readonly items: KtList<OrganizationDTO>;
+    readonly total: number;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.query.OrganizationRefGetQueryDTO": unique symbol;
-    } & Query["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.f2.organization.domain.query.OrganizationPageResultDTO": unique symbol;
+    } & PageDTO<unknown>["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationRefGetQuery implements OrganizationRefGetQueryDTO {
     constructor(id: string);
@@ -1492,11 +1486,11 @@ export declare namespace OrganizationRefGetQuery {
         const constructor: abstract new () => OrganizationRefGetQuery;
     }
 }
-export declare interface OrganizationRefGetResultDTO extends Event {
-    readonly item: Nullable<OrganizationRefDTO>;
+export declare interface OrganizationRefGetQueryDTO extends Query {
+    readonly id: string;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.query.OrganizationRefGetResultDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.f2.organization.domain.query.OrganizationRefGetQueryDTO": unique symbol;
+    } & Query["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationRefGetResult implements OrganizationRefGetResultDTO {
     constructor(item: Nullable<OrganizationRef>);
@@ -1513,11 +1507,11 @@ export declare namespace OrganizationRefGetResult {
         const constructor: abstract new () => OrganizationRefGetResult;
     }
 }
-export declare interface OrganizationRefListQueryDTO extends Query {
-    readonly withDisabled: boolean;
+export declare interface OrganizationRefGetResultDTO extends Event {
+    readonly item: Nullable<OrganizationRefDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.query.OrganizationRefListQueryDTO": unique symbol;
-    } & Query["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.f2.organization.domain.query.OrganizationRefGetResultDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationRefListQuery implements OrganizationRefListQueryDTO {
     constructor(withDisabled?: boolean);
@@ -1534,11 +1528,11 @@ export declare namespace OrganizationRefListQuery {
         const constructor: abstract new () => OrganizationRefListQuery;
     }
 }
-export declare interface OrganizationRefListResultDTO extends Event {
-    readonly items: KtList<OrganizationRefDTO>;
+export declare interface OrganizationRefListQueryDTO extends Query {
+    readonly withDisabled: boolean;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.query.OrganizationRefListResultDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+        readonly "io.komune.im.f2.organization.domain.query.OrganizationRefListQueryDTO": unique symbol;
+    } & Query["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationRefListResult implements OrganizationRefListResultDTO {
     constructor(items: KtList<OrganizationRef>);
@@ -1554,4 +1548,10 @@ export declare namespace OrganizationRefListResult {
     namespace $metadata$ {
         const constructor: abstract new () => OrganizationRefListResult;
     }
+}
+export declare interface OrganizationRefListResultDTO extends Event {
+    readonly items: KtList<OrganizationRefDTO>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.organization.domain.query.OrganizationRefListResultDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"];
 }

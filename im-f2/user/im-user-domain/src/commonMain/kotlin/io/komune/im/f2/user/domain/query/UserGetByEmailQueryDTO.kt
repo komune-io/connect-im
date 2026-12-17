@@ -1,12 +1,8 @@
 package io.komune.im.f2.user.domain.query
 
-import f2.dsl.cqrs.Event
 import f2.dsl.cqrs.Query
 import f2.dsl.fnc.F2Function
-import io.komune.im.f2.user.domain.model.User
-import io.komune.im.f2.user.domain.model.UserDTO
 import kotlin.js.JsExport
-import kotlinx.serialization.Serializable
 
 /**
  * Get a user by email.
@@ -28,33 +24,3 @@ interface UserGetByEmailQueryDTO: Query {
      */
     val email: String
 }
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class UserGetByEmailQuery(
-    override val email: String
-): UserGetByEmailQueryDTO
-
-/**
- * @d2 result
- * @parent [UserGetByEmailFunction]
- */
-@JsExport
-interface UserGetByEmailResultDTO: Event {
-    /**
-     * The user matching the email, or null if it does not exist.
-     */
-    val item: UserDTO?
-}
-
-/**
- * @d2 inherit
- */
-@JsExport
-@Serializable
-data class UserGetByEmailResult(
-    override val item: User?
-): UserGetByEmailResultDTO

@@ -1,6 +1,5 @@
 package io.komune.im.f2.organization.domain.model
 
-import kotlin.js.JsExport
 import kotlinx.serialization.Serializable
 
 /**
@@ -16,11 +15,4 @@ enum class OrganizationStatus {
     VALIDATED,
     /** Organization has been rejected. */
     REJECTED
-}
-
-@JsExport
-object OrganizationStatusValues {
-    fun pending() = OrganizationStatus.PENDING.name
-    fun validated() = OrganizationStatus.VALIDATED.name
-    fun rejected() = OrganizationStatus.REJECTED.name
 }

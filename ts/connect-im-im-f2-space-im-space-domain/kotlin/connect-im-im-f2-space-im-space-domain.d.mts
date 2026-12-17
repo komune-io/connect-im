@@ -179,14 +179,6 @@ export declare namespace ExceptionCodes {
         }
     }
 }
-export declare interface AddressDTO {
-    readonly street: string;
-    readonly postalCode: string;
-    readonly city: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.commons.model.AddressDTO": unique symbol;
-    };
-}
 export declare class Address implements AddressDTO {
     constructor(street: string, postalCode: string, city: string);
     get street(): string;
@@ -203,6 +195,14 @@ export declare namespace Address {
     namespace $metadata$ {
         const constructor: abstract new () => Address;
     }
+}
+export declare interface AddressDTO {
+    readonly street: string;
+    readonly postalCode: string;
+    readonly city: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.commons.model.AddressDTO": unique symbol;
+    };
 }
 export declare interface Command extends Message {
     readonly __doNotUseOrImplementIt: {
@@ -465,19 +465,6 @@ export declare namespace PagePagination {
         const constructor: abstract new () => PagePagination;
     }
 }
-export declare interface SpaceDefineCommandDTO extends Command {
-    readonly identifier: string;
-    readonly displayName: Nullable<string>;
-    readonly theme: Nullable<string>;
-    readonly smtp: Nullable<KtMap<string, string>>;
-    readonly locales: Nullable<KtList<string>>;
-    readonly settings: Nullable<SpaceSettingsDTO>;
-    readonly mfa: Nullable<KtList<string>>;
-    readonly sslRequired: Nullable<string>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.space.domain.command.SpaceDefineCommandDTO": unique symbol;
-    } & Command["__doNotUseOrImplementIt"];
-}
 export declare class SpaceDefineCommand implements SpaceDefineCommandDTO {
     constructor(identifier: string, displayName: Nullable<string>, theme: Nullable<string>, smtp: Nullable<KtMap<string, string>>, locales: Nullable<KtList<string>>, settings: Nullable<SpaceSettings>, mfa: Nullable<KtList<string>>, sslRequired?: Nullable<string>);
     get identifier(): string;
@@ -500,14 +487,81 @@ export declare namespace SpaceDefineCommand {
         const constructor: abstract new () => SpaceDefineCommand;
     }
 }
-export declare interface SpaceSettingsDTO {
-    readonly registrationAllowed: Nullable<boolean>;
-    readonly rememberMe: Nullable<boolean>;
-    readonly resetPasswordAllowed: Nullable<boolean>;
-    readonly registrationEmailAsUsername: Nullable<boolean>;
+export declare interface SpaceDefineCommandDTO extends Command {
+    readonly identifier: string;
+    readonly displayName: Nullable<string>;
+    readonly theme: Nullable<string>;
+    readonly smtp: Nullable<KtMap<string, string>>;
+    readonly locales: Nullable<KtList<string>>;
+    readonly settings: Nullable<SpaceSettingsDTO>;
+    readonly mfa: Nullable<KtList<string>>;
+    readonly sslRequired: Nullable<string>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.space.domain.command.SpaceSettingsDTO": unique symbol;
-    };
+        readonly "io.komune.im.f2.space.domain.command.SpaceDefineCommandDTO": unique symbol;
+    } & Command["__doNotUseOrImplementIt"];
+}
+export declare class SpaceDefinedEvent implements SpaceDefinedEventDTO {
+    constructor(identifier: string);
+    get identifier(): string;
+    copy(identifier?: string): SpaceDefinedEvent;
+    toString(): string;
+    hashCode(): number;
+    equals(other: Nullable<unknown>): boolean;
+    readonly __doNotUseOrImplementIt: SpaceDefinedEventDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace SpaceDefinedEvent {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => SpaceDefinedEvent;
+    }
+}
+export declare interface SpaceDefinedEventDTO extends Event {
+    readonly identifier: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.space.domain.command.SpaceDefinedEventDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"];
+}
+export declare class SpaceDeleteCommand implements SpaceDeleteCommandDTO {
+    constructor(id: string);
+    get id(): string;
+    copy(id?: string): SpaceDeleteCommand;
+    toString(): string;
+    hashCode(): number;
+    equals(other: Nullable<unknown>): boolean;
+    readonly __doNotUseOrImplementIt: SpaceDeleteCommandDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace SpaceDeleteCommand {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => SpaceDeleteCommand;
+    }
+}
+export declare interface SpaceDeleteCommandDTO extends Command {
+    readonly id: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.space.domain.command.SpaceDeleteCommandDTO": unique symbol;
+    } & Command["__doNotUseOrImplementIt"];
+}
+export declare class SpaceDeletedEvent implements SpaceDeletedEventDTO {
+    constructor(id: string);
+    get id(): string;
+    copy(id?: string): SpaceDeletedEvent;
+    toString(): string;
+    hashCode(): number;
+    equals(other: Nullable<unknown>): boolean;
+    readonly __doNotUseOrImplementIt: SpaceDeletedEventDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace SpaceDeletedEvent {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => SpaceDeletedEvent;
+    }
+}
+export declare interface SpaceDeletedEventDTO extends Event {
+    readonly id: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.space.domain.command.SpaceDeletedEventDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"];
 }
 export declare class SpaceSettings implements SpaceSettingsDTO {
     constructor(registrationAllowed: Nullable<boolean>, rememberMe: Nullable<boolean>, resetPasswordAllowed: Nullable<boolean>, registrationEmailAsUsername: Nullable<boolean>);
@@ -527,77 +581,13 @@ export declare namespace SpaceSettings {
         const constructor: abstract new () => SpaceSettings;
     }
 }
-export declare interface SpaceDefinedEventDTO extends Event {
-    readonly identifier: string;
+export declare interface SpaceSettingsDTO {
+    readonly registrationAllowed: Nullable<boolean>;
+    readonly rememberMe: Nullable<boolean>;
+    readonly resetPasswordAllowed: Nullable<boolean>;
+    readonly registrationEmailAsUsername: Nullable<boolean>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.space.domain.command.SpaceDefinedEventDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
-}
-export declare class SpaceDefinedEvent implements SpaceDefinedEventDTO {
-    constructor(identifier: string);
-    get identifier(): string;
-    copy(identifier?: string): SpaceDefinedEvent;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: SpaceDefinedEventDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace SpaceDefinedEvent {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => SpaceDefinedEvent;
-    }
-}
-export declare interface SpaceDeleteCommandDTO extends Command {
-    readonly id: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.space.domain.command.SpaceDeleteCommandDTO": unique symbol;
-    } & Command["__doNotUseOrImplementIt"];
-}
-export declare class SpaceDeleteCommand implements SpaceDeleteCommandDTO {
-    constructor(id: string);
-    get id(): string;
-    copy(id?: string): SpaceDeleteCommand;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: SpaceDeleteCommandDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace SpaceDeleteCommand {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => SpaceDeleteCommand;
-    }
-}
-export declare interface SpaceDeletedEventDTO extends Event {
-    readonly id: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.space.domain.command.SpaceDeletedEventDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
-}
-export declare class SpaceDeletedEvent implements SpaceDeletedEventDTO {
-    constructor(id: string);
-    get id(): string;
-    copy(id?: string): SpaceDeletedEvent;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: SpaceDeletedEventDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace SpaceDeletedEvent {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => SpaceDeletedEvent;
-    }
-}
-export declare interface SpaceDTO {
-    readonly identifier: Nullable<string>;
-    readonly displayName: Nullable<string>;
-    readonly smtp: Nullable<KtMap<string, string>>;
-    readonly theme: Nullable<string>;
-    readonly locales: Nullable<KtList<string>>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.space.domain.model.SpaceDTO": unique symbol;
+        readonly "io.komune.im.f2.space.domain.command.SpaceSettingsDTO": unique symbol;
     };
 }
 export declare class Space implements SpaceDTO {
@@ -618,6 +608,16 @@ export declare namespace Space {
     namespace $metadata$ {
         const constructor: abstract new () => Space;
     }
+}
+export declare interface SpaceDTO {
+    readonly identifier: Nullable<string>;
+    readonly displayName: Nullable<string>;
+    readonly smtp: Nullable<KtMap<string, string>>;
+    readonly theme: Nullable<string>;
+    readonly locales: Nullable<KtList<string>>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.space.domain.model.SpaceDTO": unique symbol;
+    };
 }
 export declare abstract class SpacePolicies {
     static readonly getInstance: () => typeof SpacePolicies.$metadata$.type;
@@ -659,12 +659,6 @@ export declare namespace SpaceGetQuery {
         const constructor: abstract new () => SpaceGetQuery;
     }
 }
-export declare interface SpaceGetResultDTO extends Event {
-    readonly item: Nullable<SpaceDTO>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.space.domain.query.SpaceGetResultDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
-}
 export declare class SpaceGetResult implements SpaceGetResultDTO {
     constructor(item: Nullable<Space>);
     get item(): Nullable<Space>;
@@ -679,6 +673,12 @@ export declare namespace SpaceGetResult {
     namespace $metadata$ {
         const constructor: abstract new () => SpaceGetResult;
     }
+}
+export declare interface SpaceGetResultDTO extends Event {
+    readonly item: Nullable<SpaceDTO>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.space.domain.query.SpaceGetResultDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"];
 }
 export declare interface SpacePageQueryDTO extends Query {
     readonly search: Nullable<string>;
@@ -705,11 +705,6 @@ export declare namespace SpacePageQuery {
         const constructor: abstract new () => SpacePageQuery;
     }
 }
-export declare interface SpacePageResultDTO extends PageDTO<SpaceDTO> {
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.space.domain.query.SpacePageResultDTO": unique symbol;
-    } & PageDTO<unknown>["__doNotUseOrImplementIt"];
-}
 export declare class SpacePageResult implements SpacePageResultDTO {
     constructor(items: KtList<Space>, pagination: Nullable<PagePagination>, total: number);
     get items(): KtList<Space>;
@@ -726,4 +721,9 @@ export declare namespace SpacePageResult {
     namespace $metadata$ {
         const constructor: abstract new () => SpacePageResult;
     }
+}
+export declare interface SpacePageResultDTO extends PageDTO<SpaceDTO> {
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.space.domain.query.SpacePageResultDTO": unique symbol;
+    } & PageDTO<unknown>["__doNotUseOrImplementIt"];
 }
