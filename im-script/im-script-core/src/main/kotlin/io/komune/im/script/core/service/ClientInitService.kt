@@ -98,7 +98,7 @@ class ClientInitService(
         clientId: ClientId
     ) {
         roles?.let { roles ->
-            clientCoreAggregateService.grantRealmRoles(
+            val _ = clientCoreAggregateService.grantRealmRoles(
                 ClientGrantRealmRolesCommand(
                     id = clientId,
                     roles = roles
