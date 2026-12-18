@@ -7,6 +7,8 @@ complexity:
     excludes:
       # A domain DTO interface declares one member per field of the JSON and TypeScript contract.
       - '**/*-domain/src/commonMain/**'
+
+standard-library:
   ReplaceSafeCallChainWithRun:
     # Its `x?.run { member }` resolves names against the receiver, and the `?.let` form is refused
     # by UnnecessaryLet: a safe-call chain says the same thing plainly.

@@ -71,275 +71,14 @@ export declare interface KtMap<K, out V> {
 export declare namespace KtMap {
     function fromJsMap<K, V>(map: ReadonlyMap<K, V>): KtMap<K, V>;
 }
-export declare interface Command extends Message {
-    readonly __doNotUseOrImplementIt: {
-        readonly "f2.dsl.cqrs.Command": unique symbol;
-    } & Message["__doNotUseOrImplementIt"];
-}
-export declare interface Event extends Message {
-    readonly __doNotUseOrImplementIt: {
-        readonly "f2.dsl.cqrs.Event": unique symbol;
-    } & Message["__doNotUseOrImplementIt"];
-}
-export declare interface Message {
-    readonly __doNotUseOrImplementIt: {
-        readonly "f2.dsl.cqrs.Message": unique symbol;
-    };
-}
-export declare interface Problem extends Message {
-    readonly __doNotUseOrImplementIt: {
-        readonly "f2.dsl.cqrs.Problem": unique symbol;
-    } & Message["__doNotUseOrImplementIt"];
-}
-export declare interface Query extends Message {
-    readonly __doNotUseOrImplementIt: {
-        readonly "f2.dsl.cqrs.Query": unique symbol;
-    } & Message["__doNotUseOrImplementIt"];
-}
-export declare interface EnvelopeDTO<T> extends WithEnvelopeId, WithEnvelopeData<T>, Message {
-    readonly id: string;
-    readonly data: T;
-    readonly type: string;
-    readonly datacontenttype: Nullable<string>;
-    readonly specversion: Nullable<string>;
-    readonly source: Nullable<string>;
-    readonly time: Nullable<string>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "f2.dsl.cqrs.envelope.EnvelopeDTO": unique symbol;
-    } & Message["__doNotUseOrImplementIt"] & WithEnvelopeData<unknown>["__doNotUseOrImplementIt"] & WithEnvelopeId["__doNotUseOrImplementIt"];
-}
-export declare class Envelope<T> implements EnvelopeDTO<T> {
-    constructor(id: string, data: T, type: string, datacontenttype?: Nullable<string>, source?: Nullable<string>, time?: Nullable<string>);
-    get id(): string;
-    get data(): T;
-    get type(): string;
-    get datacontenttype(): Nullable<string>;
-    get source(): Nullable<string>;
-    get time(): Nullable<string>;
-    get specversion(): string;
-    copy(id?: string, data?: T, type?: string, datacontenttype?: Nullable<string>, source?: Nullable<string>, time?: Nullable<string>): Envelope<T>;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: EnvelopeDTO<unknown>["__doNotUseOrImplementIt"];
-}
-export declare namespace Envelope {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new <T>() => Envelope<T>;
-    }
-}
-export declare interface WithEnvelopeData<T> {
-    readonly data: T;
-    readonly __doNotUseOrImplementIt: {
-        readonly "f2.dsl.cqrs.envelope.WithEnvelopeData": unique symbol;
-    };
-}
-export declare interface WithEnvelopeId {
-    readonly id: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "f2.dsl.cqrs.envelope.WithEnvelopeId": unique symbol;
-    };
-}
-export declare interface F2ErrorDTO extends Problem {
-    readonly id: Nullable<string>;
-    readonly timestamp: string;
-    readonly code: number;
-    readonly requestId: Nullable<string>;
-    readonly message: string;
-    readonly refusal: Nullable<F2RefusalDTO>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "f2.dsl.cqrs.error.F2ErrorDTO": unique symbol;
-    } & Problem["__doNotUseOrImplementIt"];
-}
-export declare interface F2RefusalDTO {
-    readonly code: string;
-    readonly parameters: KtMap<string, string>;
-    readonly citers: KtList<string>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "f2.dsl.cqrs.error.F2RefusalDTO": unique symbol;
-    };
-}
-export declare class F2Refusal implements F2RefusalDTO {
-    constructor(code: string, parameters?: KtMap<string, string>, citers?: KtList<string>);
-    get code(): string;
-    get parameters(): KtMap<string, string>;
-    get citers(): KtList<string>;
-    copy(code?: string, parameters?: KtMap<string, string>, citers?: KtList<string>): F2Refusal;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: F2RefusalDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace F2Refusal {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => F2Refusal;
-    }
-}
-export declare class F2Error implements F2ErrorDTO {
-    constructor(message: string, id?: Nullable<string>, timestamp?: string, code?: number, requestId?: Nullable<string>, refusal?: Nullable<F2Refusal>);
-    get message(): string;
-    get id(): Nullable<string>;
-    get timestamp(): string;
-    get code(): number;
-    get requestId(): Nullable<string>;
-    get refusal(): Nullable<F2Refusal>;
-    toString(): string;
-    readonly __doNotUseOrImplementIt: F2ErrorDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace F2Error {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => F2Error;
-    }
-}
-export declare interface Match<T> {
-    readonly isNegative: boolean;
-    map<R>(transform: (value: T) => R): Match<R>;
-    not(): Match<T>;
-    and(match: Match<T>): Match<T>;
-    or(match: Match<T>): Match<T>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "f2.dsl.cqrs.filter.Match": unique symbol;
-    };
-}
-export declare interface SortDTO {
-    readonly property: string;
-    readonly ascending: boolean;
-    readonly nullsFirst: Nullable<boolean>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "f2.dsl.cqrs.filter.SortDTO": unique symbol;
-    };
-}
-export declare interface PageDTO<out OBJECT> {
-    readonly total: number;
-    readonly items: KtList<OBJECT>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "f2.dsl.cqrs.page.PageDTO": unique symbol;
-    };
-}
-export declare class Page<out OBJECT> implements PageDTO<OBJECT> {
-    constructor(total: number, items: KtList<OBJECT>);
-    get total(): number;
-    get items(): KtList<OBJECT>;
-    copy(total?: number, items?: KtList<OBJECT>): Page<OBJECT>;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: PageDTO<unknown>["__doNotUseOrImplementIt"];
-}
-export declare namespace Page {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new <OBJECT>() => Page<OBJECT>;
-    }
-}
-export declare interface PageQueryDTO extends Query {
-    readonly pagination: Nullable<OffsetPaginationDTO>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "f2.dsl.cqrs.page.PageQueryDTO": unique symbol;
-    } & Query["__doNotUseOrImplementIt"];
-}
-export declare interface PageQueryResultDTO<out OBJECT> extends Event, PageDTO<OBJECT> {
-    readonly total: number;
-    readonly items: KtList<OBJECT>;
-    readonly pagination: Nullable<OffsetPaginationDTO>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "f2.dsl.cqrs.page.PageQueryResultDTO": unique symbol;
-    } & PageDTO<unknown>["__doNotUseOrImplementIt"] & Event["__doNotUseOrImplementIt"];
-}
-export declare class PageQuery implements PageQueryDTO {
-    constructor(pagination: Nullable<OffsetPaginationDTO>);
-    get pagination(): Nullable<OffsetPaginationDTO>;
-    copy(pagination?: Nullable<OffsetPaginationDTO>): PageQuery;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: PageQueryDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace PageQuery {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => PageQuery;
-    }
-}
-export declare class PageQueryResult<out OBJECT> implements PageQueryResultDTO<OBJECT> {
-    constructor(pagination: Nullable<OffsetPagination>, total: number, items: KtList<OBJECT>);
-    get pagination(): Nullable<OffsetPagination>;
-    get total(): number;
-    get items(): KtList<OBJECT>;
-    copy(pagination?: Nullable<OffsetPagination>, total?: number, items?: KtList<OBJECT>): PageQueryResult<OBJECT>;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: PageQueryResultDTO<unknown>["__doNotUseOrImplementIt"];
-}
-export declare namespace PageQueryResult {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new <OBJECT>() => PageQueryResult<OBJECT>;
-    }
-}
-export declare interface Pagination {
-    readonly __doNotUseOrImplementIt: {
-        readonly "f2.dsl.cqrs.page.Pagination": unique symbol;
-    };
-}
-export declare interface OffsetPaginationDTO extends Pagination {
-    readonly offset: number;
-    readonly limit: number;
-    readonly __doNotUseOrImplementIt: {
-        readonly "f2.dsl.cqrs.page.OffsetPaginationDTO": unique symbol;
-    } & Pagination["__doNotUseOrImplementIt"];
-}
-export declare interface PagePaginationDTO extends Pagination {
-    readonly page: Nullable<number>;
-    readonly size: Nullable<number>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "f2.dsl.cqrs.page.PagePaginationDTO": unique symbol;
-    } & Pagination["__doNotUseOrImplementIt"];
-}
-export declare class OffsetPagination implements OffsetPaginationDTO {
-    constructor(offset: number, limit: number);
-    get offset(): number;
-    get limit(): number;
-    copy(offset?: number, limit?: number): OffsetPagination;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: OffsetPaginationDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace OffsetPagination {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => OffsetPagination;
-    }
-}
-export declare class PagePagination implements PagePaginationDTO {
-    constructor(page: Nullable<number>, size: Nullable<number>);
-    get page(): Nullable<number>;
-    get size(): Nullable<number>;
-    copy(page?: Nullable<number>, size?: Nullable<number>): PagePagination;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: PagePaginationDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace PagePagination {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => PagePagination;
-    }
-}
 export declare class OrganizationCoreDeleteCommand implements OrganizationCoreDeleteCommandDTO {
     constructor(id: string);
-    get id(): string;
     copy(id?: string): OrganizationCoreDeleteCommand;
-    toString(): string;
-    hashCode(): number;
     equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: OrganizationCoreDeleteCommandDTO["__doNotUseOrImplementIt"];
+    hashCode(): number;
+    toString(): string;
+    get id(): string;
+    readonly __doNotUseOrImplementIt: OrganizationCoreDeleteCommandDTO["__doNotUseOrImplementIt"] & Command["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }
 export declare namespace OrganizationCoreDeleteCommand {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
@@ -351,16 +90,16 @@ export declare interface OrganizationCoreDeleteCommandDTO extends Command {
     readonly id: string;
     readonly __doNotUseOrImplementIt: {
         readonly "io.komune.im.core.organization.domain.command.OrganizationCoreDeleteCommandDTO": unique symbol;
-    } & Command["__doNotUseOrImplementIt"];
+    } & Command["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationCoreDeletedEvent implements OrganizationCoreDeletedEventDTO {
     constructor(id: string);
-    get id(): string;
     copy(id?: string): OrganizationCoreDeletedEvent;
-    toString(): string;
-    hashCode(): number;
     equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: OrganizationCoreDeletedEventDTO["__doNotUseOrImplementIt"];
+    hashCode(): number;
+    toString(): string;
+    get id(): string;
+    readonly __doNotUseOrImplementIt: OrganizationCoreDeletedEventDTO["__doNotUseOrImplementIt"] & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }
 export declare namespace OrganizationCoreDeletedEvent {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
@@ -372,7 +111,566 @@ export declare interface OrganizationCoreDeletedEventDTO extends Event {
     readonly id: string;
     readonly __doNotUseOrImplementIt: {
         readonly "io.komune.im.core.organization.domain.command.OrganizationCoreDeletedEventDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+    } & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare class FeatureGetQuery implements FeatureGetQueryDTO {
+    constructor(identifier: string);
+    copy(identifier?: string): FeatureGetQuery;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get identifier(): string;
+    readonly __doNotUseOrImplementIt: FeatureGetQueryDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace FeatureGetQuery {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => FeatureGetQuery;
+    }
+}
+export declare interface FeatureGetQueryDTO {
+    readonly identifier: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.feature.query.FeatureGetQueryDTO": unique symbol;
+    };
+}
+export declare class FeatureGetResult implements FeatureGetResultDTO {
+    constructor(item: Nullable<Feature>);
+    copy(item?: Nullable<Feature>): FeatureGetResult;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get item(): Nullable<Feature>;
+    readonly __doNotUseOrImplementIt: FeatureGetResultDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace FeatureGetResult {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => FeatureGetResult;
+    }
+}
+export declare interface FeatureGetResultDTO {
+    readonly item: Nullable<FeatureDTO>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.feature.query.FeatureGetResultDTO": unique symbol;
+    };
+}
+export declare class FeatureListQuery implements FeatureListQueryDTO {
+    constructor();
+    readonly __doNotUseOrImplementIt: FeatureListQueryDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace FeatureListQuery {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => FeatureListQuery;
+    }
+}
+export declare interface FeatureListQueryDTO {
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.feature.query.FeatureListQueryDTO": unique symbol;
+    };
+}
+export declare class FeatureListResult implements FeatureListResultDTO {
+    constructor(items: KtList<Feature>);
+    copy(items?: KtList<Feature>): FeatureListResult;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get items(): KtList<Feature>;
+    readonly __doNotUseOrImplementIt: FeatureListResultDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace FeatureListResult {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => FeatureListResult;
+    }
+}
+export declare interface FeatureListResultDTO {
+    readonly items: KtList<FeatureDTO>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.feature.query.FeatureListResultDTO": unique symbol;
+    };
+}
+export declare class RoleDefineCommand implements RoleDefineCommandDTO {
+    constructor(identifier: string, description: string, targets: KtList<string>, locale: KtMap<string, string>, bindings: Nullable<KtMap<string, KtList<string>>>, permissions: Nullable<KtList<string>>);
+    copy(identifier?: string, description?: string, targets?: KtList<string>, locale?: KtMap<string, string>, bindings?: Nullable<KtMap<string, KtList<string>>>, permissions?: Nullable<KtList<string>>): RoleDefineCommand;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get identifier(): string;
+    get description(): string;
+    get targets(): KtList<string>;
+    get locale(): KtMap<string, string>;
+    get bindings(): Nullable<KtMap<string, KtList<string>>>;
+    get permissions(): Nullable<KtList<string>>;
+    readonly __doNotUseOrImplementIt: RoleDefineCommandDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace RoleDefineCommand {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => RoleDefineCommand;
+    }
+}
+export declare interface RoleDefineCommandDTO {
+    readonly identifier: string;
+    readonly description: string;
+    readonly targets: KtList<string>;
+    readonly locale: KtMap<string, string>;
+    readonly bindings: Nullable<KtMap<string, KtList<string>>>;
+    readonly permissions: Nullable<KtList<string>>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.role.command.RoleDefineCommandDTO": unique symbol;
+    };
+}
+export declare class RoleDefinedEvent implements RoleDefinedEventDTO {
+    constructor(identifier: string);
+    copy(identifier?: string): RoleDefinedEvent;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get identifier(): string;
+    readonly __doNotUseOrImplementIt: RoleDefinedEventDTO["__doNotUseOrImplementIt"] & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare namespace RoleDefinedEvent {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => RoleDefinedEvent;
+    }
+}
+export declare interface RoleDefinedEventDTO extends Event {
+    readonly identifier: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.role.command.RoleDefinedEventDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare class Role implements RoleDTO {
+    constructor(id: string, identifier: string, description: string, targets: KtList<string>, locale: KtMap<string, string>, bindings: KtMap<string, KtList<Role>>, permissions: KtList<string>, type?: string);
+    copy(id?: string, identifier?: string, description?: string, targets?: KtList<string>, locale?: KtMap<string, string>, bindings?: KtMap<string, KtList<Role>>, permissions?: KtList<string>, type?: string): Role;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get id(): string;
+    get identifier(): string;
+    get description(): string;
+    get targets(): KtList<string>;
+    get locale(): KtMap<string, string>;
+    get bindings(): KtMap<string, KtList<Role>>;
+    get permissions(): KtList<string>;
+    get type(): string;
+    readonly __doNotUseOrImplementIt: RoleDTO["__doNotUseOrImplementIt"] & PrivilegeDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace Role {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => Role;
+    }
+}
+export declare interface RoleDTO extends PrivilegeDTO {
+    readonly id: string;
+    readonly type: string;
+    readonly identifier: string;
+    readonly description: string;
+    readonly targets: KtList<string>;
+    readonly locale: KtMap<string, string>;
+    readonly bindings: KtMap<string, KtList<RoleDTO>>;
+    readonly permissions: KtList<string>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.role.model.RoleDTO": unique symbol;
+    } & PrivilegeDTO["__doNotUseOrImplementIt"];
+}
+export declare abstract class RoleTargetValues {
+    static readonly getInstance: () => typeof RoleTargetValues.$metadata$.type;
+    private constructor();
+}
+export declare namespace RoleTargetValues {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        abstract class type extends KtSingleton<constructor>() {
+            private constructor();
+        }
+        abstract class constructor {
+            get ORGANIZATION(): string;
+            get USER(): string;
+            get API_KEY(): string;
+            private constructor();
+        }
+    }
+}
+export declare class PermissionGetQuery implements PermissionGetQueryDTO {
+    constructor(identifier: string);
+    copy(identifier?: string): PermissionGetQuery;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get identifier(): string;
+    readonly __doNotUseOrImplementIt: PermissionGetQueryDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace PermissionGetQuery {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => PermissionGetQuery;
+    }
+}
+export declare interface PermissionGetQueryDTO {
+    readonly identifier: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.permission.query.PermissionGetQueryDTO": unique symbol;
+    };
+}
+export declare class PermissionGetResult implements PermissionGetResultDTO {
+    constructor(item: Nullable<Permission>);
+    copy(item?: Nullable<Permission>): PermissionGetResult;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get item(): Nullable<Permission>;
+    readonly __doNotUseOrImplementIt: PermissionGetResultDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace PermissionGetResult {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => PermissionGetResult;
+    }
+}
+export declare interface PermissionGetResultDTO {
+    readonly item: Nullable<PermissionDTO>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.permission.query.PermissionGetResultDTO": unique symbol;
+    };
+}
+export declare class PermissionListQuery implements PermissionListQueryDTO {
+    constructor();
+    readonly __doNotUseOrImplementIt: PermissionListQueryDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace PermissionListQuery {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => PermissionListQuery;
+    }
+}
+export declare interface PermissionListQueryDTO {
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.permission.query.PermissionListQueryDTO": unique symbol;
+    };
+}
+export declare class PermissionListResult implements PermissionListResultDTO {
+    constructor(items: KtList<Permission>);
+    copy(items?: KtList<Permission>): PermissionListResult;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get items(): KtList<Permission>;
+    readonly __doNotUseOrImplementIt: PermissionListResultDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace PermissionListResult {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => PermissionListResult;
+    }
+}
+export declare interface PermissionListResultDTO {
+    readonly items: KtList<PermissionDTO>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.permission.query.PermissionListResultDTO": unique symbol;
+    };
+}
+export declare abstract class PrivilegePolicies {
+    static readonly getInstance: () => typeof PrivilegePolicies.$metadata$.type;
+    private constructor();
+}
+export declare namespace PrivilegePolicies {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        abstract class type extends KtSingleton<constructor>() {
+            private constructor();
+        }
+        abstract class constructor {
+            canGet(authedUser: AuthedUserDTO): boolean;
+            canList(authedUser: AuthedUserDTO): boolean;
+            canDefine(authedUser: AuthedUserDTO): boolean;
+            private constructor();
+        }
+    }
+}
+export declare class RoleGetQuery implements RoleGetQueryDTO {
+    constructor(identifier: string);
+    copy(identifier?: string): RoleGetQuery;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get identifier(): string;
+    readonly __doNotUseOrImplementIt: RoleGetQueryDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace RoleGetQuery {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => RoleGetQuery;
+    }
+}
+export declare interface RoleGetQueryDTO {
+    readonly identifier: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.role.query.RoleGetQueryDTO": unique symbol;
+    };
+}
+export declare class RoleGetResult implements RoleGetResultDTO {
+    constructor(item: Nullable<Role>);
+    copy(item?: Nullable<Role>): RoleGetResult;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get item(): Nullable<Role>;
+    readonly __doNotUseOrImplementIt: RoleGetResultDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace RoleGetResult {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => RoleGetResult;
+    }
+}
+export declare interface RoleGetResultDTO {
+    readonly item: Nullable<RoleDTO>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.role.query.RoleGetResultDTO": unique symbol;
+    };
+}
+export declare class RoleListQuery implements RoleListQueryDTO {
+    constructor(target: Nullable<string>);
+    copy(target?: Nullable<string>): RoleListQuery;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get target(): Nullable<string>;
+    readonly __doNotUseOrImplementIt: RoleListQueryDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace RoleListQuery {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => RoleListQuery;
+    }
+}
+export declare interface RoleListQueryDTO {
+    readonly target: Nullable<string>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.role.query.RoleListQueryDTO": unique symbol;
+    };
+}
+export declare class RoleListResult implements RoleListResultDTO {
+    constructor(items: KtList<Role>);
+    copy(items?: KtList<Role>): RoleListResult;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get items(): KtList<Role>;
+    readonly __doNotUseOrImplementIt: RoleListResultDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace RoleListResult {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => RoleListResult;
+    }
+}
+export declare interface RoleListResultDTO {
+    readonly items: KtList<RoleDTO>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.role.query.RoleListResultDTO": unique symbol;
+    };
+}
+export declare class Feature implements FeatureDTO {
+    constructor(id: string, identifier: string, description: string, type?: string);
+    copy(id?: string, identifier?: string, description?: string, type?: string): Feature;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get id(): string;
+    get identifier(): string;
+    get description(): string;
+    get type(): string;
+    readonly __doNotUseOrImplementIt: FeatureDTO["__doNotUseOrImplementIt"] & PrivilegeDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace Feature {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => Feature;
+    }
+}
+export declare interface FeatureDTO extends PrivilegeDTO {
+    readonly id: string;
+    readonly type: string;
+    readonly identifier: string;
+    readonly description: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.feature.model.FeatureDTO": unique symbol;
+    } & PrivilegeDTO["__doNotUseOrImplementIt"];
+}
+export declare class Permission implements PermissionDTO {
+    constructor(id: string, identifier: string, description: string, features: Nullable<KtList<KtList<string>>>, type?: string);
+    copy(id?: string, identifier?: string, description?: string, features?: Nullable<KtList<KtList<string>>>, type?: string): Permission;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get id(): string;
+    get identifier(): string;
+    get description(): string;
+    get features(): Nullable<KtList<KtList<string>>>;
+    get type(): string;
+    readonly __doNotUseOrImplementIt: PermissionDTO["__doNotUseOrImplementIt"] & PrivilegeDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace Permission {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => Permission;
+    }
+}
+export declare interface PermissionDTO extends PrivilegeDTO {
+    readonly id: string;
+    readonly type: string;
+    readonly identifier: string;
+    readonly description: string;
+    readonly features: Nullable<KtList<KtList<string>>>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.permission.model.PermissionDTO": unique symbol;
+    } & PrivilegeDTO["__doNotUseOrImplementIt"];
+}
+export declare class FeatureDefineCommand implements FeatureDefineCommandDTO {
+    constructor(identifier: string, description: string);
+    copy(identifier?: string, description?: string): FeatureDefineCommand;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get identifier(): string;
+    get description(): string;
+    readonly __doNotUseOrImplementIt: FeatureDefineCommandDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace FeatureDefineCommand {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => FeatureDefineCommand;
+    }
+}
+export declare interface FeatureDefineCommandDTO {
+    readonly identifier: string;
+    readonly description: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.feature.command.FeatureDefineCommandDTO": unique symbol;
+    };
+}
+export declare class FeatureDefinedEvent implements FeatureDefinedEventDTO {
+    constructor(identifier: string);
+    copy(identifier?: string): FeatureDefinedEvent;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get identifier(): string;
+    readonly __doNotUseOrImplementIt: FeatureDefinedEventDTO["__doNotUseOrImplementIt"] & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare namespace FeatureDefinedEvent {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => FeatureDefinedEvent;
+    }
+}
+export declare interface FeatureDefinedEventDTO extends Event {
+    readonly identifier: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.feature.command.FeatureDefinedEventDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare interface PrivilegeDTO {
+    readonly id: string;
+    readonly identifier: string;
+    readonly description: string;
+    readonly type: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.model.PrivilegeDTO": unique symbol;
+    };
+}
+export declare class PermissionDefineCommand implements PermissionDefineCommandDTO {
+    constructor(identifier: string, description: string, features: Nullable<KtList<KtList<string>>>);
+    copy(identifier?: string, description?: string, features?: Nullable<KtList<KtList<string>>>): PermissionDefineCommand;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get identifier(): string;
+    get description(): string;
+    get features(): Nullable<KtList<KtList<string>>>;
+    readonly __doNotUseOrImplementIt: PermissionDefineCommandDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace PermissionDefineCommand {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => PermissionDefineCommand;
+    }
+}
+export declare interface PermissionDefineCommandDTO {
+    readonly identifier: string;
+    readonly description: string;
+    readonly features: Nullable<KtList<KtList<string>>>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.permission.command.PermissionDefineCommandDTO": unique symbol;
+    };
+}
+export declare class PermissionDefinedEvent implements PermissionDefinedEventDTO {
+    constructor(identifier: string);
+    copy(identifier?: string): PermissionDefinedEvent;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get identifier(): string;
+    readonly __doNotUseOrImplementIt: PermissionDefinedEventDTO["__doNotUseOrImplementIt"] & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare namespace PermissionDefinedEvent {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => PermissionDefinedEvent;
+    }
+}
+export declare interface PermissionDefinedEventDTO extends Event {
+    readonly identifier: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.privilege.domain.permission.command.PermissionDefinedEventDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare abstract class ExceptionCodes {
+    static readonly getInstance: () => typeof ExceptionCodes.$metadata$.type;
+    private constructor();
+}
+export declare namespace ExceptionCodes {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        abstract class type extends KtSingleton<constructor>() {
+            private constructor();
+        }
+        abstract class constructor {
+            privilegeWrongTarget(): number;
+            private constructor();
+        }
+    }
+}
+export declare class Address implements AddressDTO {
+    constructor(street: string, postalCode: string, city: string);
+    copy(street?: string, postalCode?: string, city?: string): Address;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get street(): string;
+    get postalCode(): string;
+    get city(): string;
+    readonly __doNotUseOrImplementIt: AddressDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace Address {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => Address;
+    }
+}
+export declare interface AddressDTO {
+    readonly street: string;
+    readonly postalCode: string;
+    readonly city: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.commons.model.AddressDTO": unique symbol;
+    };
 }
 export declare interface AuthedUserDTO {
     readonly id: string;
@@ -466,758 +764,279 @@ export declare namespace ImPermission {
         const constructor: abstract new () => ImPermission;
     }
 }
-export declare abstract class ExceptionCodes {
-    static readonly getInstance: () => typeof ExceptionCodes.$metadata$.type;
-    private constructor();
-}
-export declare namespace ExceptionCodes {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        abstract class type extends KtSingleton<constructor>() {
-            private constructor();
-        }
-        abstract class constructor {
-            privilegeWrongTarget(): number;
-            private constructor();
-        }
-    }
-}
-export declare class Address implements AddressDTO {
-    constructor(street: string, postalCode: string, city: string);
-    get street(): string;
-    get postalCode(): string;
-    get city(): string;
-    copy(street?: string, postalCode?: string, city?: string): Address;
-    toString(): string;
-    hashCode(): number;
+export declare class OffsetPagination implements OffsetPaginationDTO {
+    constructor(offset: number, limit: number);
+    copy(offset?: number, limit?: number): OffsetPagination;
     equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: AddressDTO["__doNotUseOrImplementIt"];
+    hashCode(): number;
+    toString(): string;
+    get offset(): number;
+    get limit(): number;
+    readonly __doNotUseOrImplementIt: OffsetPaginationDTO["__doNotUseOrImplementIt"] & Pagination["__doNotUseOrImplementIt"];
 }
-export declare namespace Address {
+export declare namespace OffsetPagination {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
     namespace $metadata$ {
-        const constructor: abstract new () => Address;
+        const constructor: abstract new () => OffsetPagination;
     }
 }
-export declare interface AddressDTO {
-    readonly street: string;
-    readonly postalCode: string;
-    readonly city: string;
+export declare interface OffsetPaginationDTO extends Pagination {
+    readonly offset: number;
+    readonly limit: number;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.commons.model.AddressDTO": unique symbol;
+        readonly "f2.dsl.cqrs.page.OffsetPaginationDTO": unique symbol;
+    } & Pagination["__doNotUseOrImplementIt"];
+}
+export declare class Page<out OBJECT> implements PageDTO<OBJECT> {
+    constructor(total: number, items: KtList<OBJECT>);
+    copy(total?: number, items?: KtList<OBJECT>): Page<OBJECT>;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get total(): number;
+    get items(): KtList<OBJECT>;
+    readonly __doNotUseOrImplementIt: PageDTO<unknown>["__doNotUseOrImplementIt"];
+}
+export declare namespace Page {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new <OBJECT>() => Page<OBJECT>;
+    }
+}
+export declare interface PageDTO<out OBJECT> {
+    readonly total: number;
+    readonly items: KtList<OBJECT>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "f2.dsl.cqrs.page.PageDTO": unique symbol;
     };
 }
-export declare abstract class PrivilegePolicies {
-    static readonly getInstance: () => typeof PrivilegePolicies.$metadata$.type;
-    private constructor();
-}
-export declare namespace PrivilegePolicies {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        abstract class type extends KtSingleton<constructor>() {
-            private constructor();
-        }
-        abstract class constructor {
-            canGet(authedUser: AuthedUserDTO): boolean;
-            canList(authedUser: AuthedUserDTO): boolean;
-            canDefine(authedUser: AuthedUserDTO): boolean;
-            private constructor();
-        }
-    }
-}
-export declare class FeatureDefineCommand implements FeatureDefineCommandDTO {
-    constructor(identifier: string, description: string);
-    get identifier(): string;
-    get description(): string;
-    copy(identifier?: string, description?: string): FeatureDefineCommand;
-    toString(): string;
-    hashCode(): number;
+export declare class PagePagination implements PagePaginationDTO {
+    constructor(page: Nullable<number>, size: Nullable<number>);
+    copy(page?: Nullable<number>, size?: Nullable<number>): PagePagination;
     equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: FeatureDefineCommandDTO["__doNotUseOrImplementIt"];
+    hashCode(): number;
+    toString(): string;
+    get page(): Nullable<number>;
+    get size(): Nullable<number>;
+    readonly __doNotUseOrImplementIt: PagePaginationDTO["__doNotUseOrImplementIt"] & Pagination["__doNotUseOrImplementIt"];
 }
-export declare namespace FeatureDefineCommand {
+export declare namespace PagePagination {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
     namespace $metadata$ {
-        const constructor: abstract new () => FeatureDefineCommand;
+        const constructor: abstract new () => PagePagination;
     }
 }
-export declare interface FeatureDefineCommandDTO {
-    readonly identifier: string;
-    readonly description: string;
+export declare interface PagePaginationDTO extends Pagination {
+    readonly page: Nullable<number>;
+    readonly size: Nullable<number>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.feature.command.FeatureDefineCommandDTO": unique symbol;
+        readonly "f2.dsl.cqrs.page.PagePaginationDTO": unique symbol;
+    } & Pagination["__doNotUseOrImplementIt"];
+}
+export declare class PageQuery implements PageQueryDTO {
+    constructor(pagination: Nullable<OffsetPaginationDTO>);
+    copy(pagination?: Nullable<OffsetPaginationDTO>): PageQuery;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get pagination(): Nullable<OffsetPaginationDTO>;
+    readonly __doNotUseOrImplementIt: PageQueryDTO["__doNotUseOrImplementIt"] & Query["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare namespace PageQuery {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => PageQuery;
+    }
+}
+export declare interface PageQueryDTO extends Query {
+    readonly pagination: Nullable<OffsetPaginationDTO>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "f2.dsl.cqrs.page.PageQueryDTO": unique symbol;
+    } & Query["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare class PageQueryResult<out OBJECT> implements PageQueryResultDTO<OBJECT> {
+    constructor(pagination: Nullable<OffsetPagination>, total: number, items: KtList<OBJECT>);
+    copy(pagination?: Nullable<OffsetPagination>, total?: number, items?: KtList<OBJECT>): PageQueryResult<OBJECT>;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get pagination(): Nullable<OffsetPagination>;
+    get total(): number;
+    get items(): KtList<OBJECT>;
+    readonly __doNotUseOrImplementIt: PageQueryResultDTO<unknown>["__doNotUseOrImplementIt"] & PageDTO<unknown>["__doNotUseOrImplementIt"] & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare namespace PageQueryResult {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new <OBJECT>() => PageQueryResult<OBJECT>;
+    }
+}
+export declare interface PageQueryResultDTO<out OBJECT> extends Event, PageDTO<OBJECT> {
+    readonly total: number;
+    readonly items: KtList<OBJECT>;
+    readonly pagination: Nullable<OffsetPaginationDTO>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "f2.dsl.cqrs.page.PageQueryResultDTO": unique symbol;
+    } & PageDTO<unknown>["__doNotUseOrImplementIt"] & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare interface Pagination {
+    readonly __doNotUseOrImplementIt: {
+        readonly "f2.dsl.cqrs.page.Pagination": unique symbol;
     };
 }
-export declare class FeatureDefinedEvent implements FeatureDefinedEventDTO {
-    constructor(identifier: string);
-    get identifier(): string;
-    copy(identifier?: string): FeatureDefinedEvent;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: FeatureDefinedEventDTO["__doNotUseOrImplementIt"];
+export declare interface Match<T> {
+    map<R>(transform: (value: T) => R): Match<R>;
+    not(): Match<T>;
+    and(match: Match<T>): Match<T>;
+    or(match: Match<T>): Match<T>;
+    readonly isNegative: boolean;
+    readonly __doNotUseOrImplementIt: {
+        readonly "f2.dsl.cqrs.filter.Match": unique symbol;
+    };
 }
-export declare namespace FeatureDefinedEvent {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => FeatureDefinedEvent;
+export declare namespace Match {
+    namespace DefaultImpls {
+        function and<T>($this: Match<T>, match: Match<T>): Match<T>;
+        function or<T>($this: Match<T>, match: Match<T>): Match<T>;
     }
 }
-export declare interface FeatureDefinedEventDTO extends Event {
-    readonly identifier: string;
+export declare interface SortDTO {
+    readonly property: string;
+    readonly ascending: boolean;
+    readonly nullsFirst: Nullable<boolean>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.feature.command.FeatureDefinedEventDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+        readonly "f2.dsl.cqrs.filter.SortDTO": unique symbol;
+    };
 }
-export declare class Feature implements FeatureDTO {
-    constructor(id: string, identifier: string, description: string, type?: string);
+export declare class F2Error implements F2ErrorDTO {
+    constructor(message: string, id?: Nullable<string>, timestamp?: string, code?: number, requestId?: Nullable<string>, refusal?: Nullable<F2Refusal>);
+    toString(): string;
+    get message(): string;
+    get id(): Nullable<string>;
+    get timestamp(): string;
+    get code(): number;
+    get requestId(): Nullable<string>;
+    get refusal(): Nullable<F2Refusal>;
+    readonly __doNotUseOrImplementIt: F2ErrorDTO["__doNotUseOrImplementIt"] & Problem["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare namespace F2Error {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => F2Error;
+    }
+}
+export declare interface F2ErrorDTO extends Problem {
+    readonly id: Nullable<string>;
+    readonly timestamp: string;
+    readonly code: number;
+    readonly requestId: Nullable<string>;
+    readonly message: string;
+    readonly refusal: Nullable<F2RefusalDTO>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "f2.dsl.cqrs.error.F2ErrorDTO": unique symbol;
+    } & Problem["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare class F2Refusal implements F2RefusalDTO {
+    constructor(code: string, parameters?: KtMap<string, string>, citers?: KtList<string>);
+    copy(code?: string, parameters?: KtMap<string, string>, citers?: KtList<string>): F2Refusal;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get code(): string;
+    get parameters(): KtMap<string, string>;
+    get citers(): KtList<string>;
+    readonly __doNotUseOrImplementIt: F2RefusalDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace F2Refusal {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => F2Refusal;
+    }
+}
+export declare interface F2RefusalDTO {
+    readonly code: string;
+    readonly parameters: KtMap<string, string>;
+    readonly citers: KtList<string>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "f2.dsl.cqrs.error.F2RefusalDTO": unique symbol;
+    };
+}
+export declare class Envelope<T> implements EnvelopeDTO<T> {
+    constructor(id: string, data: T, type: string, datacontenttype?: Nullable<string>, source?: Nullable<string>, time?: Nullable<string>);
+    copy(id?: string, data?: T, type?: string, datacontenttype?: Nullable<string>, source?: Nullable<string>, time?: Nullable<string>): Envelope<T>;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
     get id(): string;
-    get identifier(): string;
-    get description(): string;
+    get data(): T;
     get type(): string;
-    copy(id?: string, identifier?: string, description?: string, type?: string): Feature;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: FeatureDTO["__doNotUseOrImplementIt"];
+    get datacontenttype(): Nullable<string>;
+    get source(): Nullable<string>;
+    get time(): Nullable<string>;
+    get specversion(): string;
+    readonly __doNotUseOrImplementIt: EnvelopeDTO<unknown>["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"] & WithEnvelopeData<unknown>["__doNotUseOrImplementIt"] & WithEnvelopeId["__doNotUseOrImplementIt"];
 }
-export declare namespace Feature {
+export declare namespace Envelope {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
     namespace $metadata$ {
-        const constructor: abstract new () => Feature;
+        const constructor: abstract new <T>() => Envelope<T>;
     }
 }
-export declare interface FeatureDTO extends PrivilegeDTO {
+export declare interface EnvelopeDTO<T> extends WithEnvelopeId, WithEnvelopeData<T>, Message {
     readonly id: string;
+    readonly data: T;
     readonly type: string;
-    readonly identifier: string;
-    readonly description: string;
+    readonly datacontenttype: Nullable<string>;
+    readonly specversion: Nullable<string>;
+    readonly source: Nullable<string>;
+    readonly time: Nullable<string>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.feature.model.FeatureDTO": unique symbol;
-    } & PrivilegeDTO["__doNotUseOrImplementIt"];
+        readonly "f2.dsl.cqrs.envelope.EnvelopeDTO": unique symbol;
+    } & Message["__doNotUseOrImplementIt"] & WithEnvelopeData<unknown>["__doNotUseOrImplementIt"] & WithEnvelopeId["__doNotUseOrImplementIt"];
 }
-export declare class FeatureGetQuery implements FeatureGetQueryDTO {
-    constructor(identifier: string);
-    get identifier(): string;
-    copy(identifier?: string): FeatureGetQuery;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: FeatureGetQueryDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace FeatureGetQuery {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => FeatureGetQuery;
-    }
-}
-export declare interface FeatureGetQueryDTO {
-    readonly identifier: string;
+export declare interface WithEnvelopeData<T> {
+    readonly data: T;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.feature.query.FeatureGetQueryDTO": unique symbol;
+        readonly "f2.dsl.cqrs.envelope.WithEnvelopeData": unique symbol;
     };
 }
-export declare class FeatureGetResult implements FeatureGetResultDTO {
-    constructor(item: Nullable<Feature>);
-    get item(): Nullable<Feature>;
-    copy(item?: Nullable<Feature>): FeatureGetResult;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: FeatureGetResultDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace FeatureGetResult {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => FeatureGetResult;
-    }
-}
-export declare interface FeatureGetResultDTO {
-    readonly item: Nullable<FeatureDTO>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.feature.query.FeatureGetResultDTO": unique symbol;
-    };
-}
-export declare class FeatureListQuery implements FeatureListQueryDTO {
-    constructor();
-    readonly __doNotUseOrImplementIt: FeatureListQueryDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace FeatureListQuery {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => FeatureListQuery;
-    }
-}
-export declare interface FeatureListQueryDTO {
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.feature.query.FeatureListQueryDTO": unique symbol;
-    };
-}
-export declare class FeatureListResult implements FeatureListResultDTO {
-    constructor(items: KtList<Feature>);
-    get items(): KtList<Feature>;
-    copy(items?: KtList<Feature>): FeatureListResult;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: FeatureListResultDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace FeatureListResult {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => FeatureListResult;
-    }
-}
-export declare interface FeatureListResultDTO {
-    readonly items: KtList<FeatureDTO>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.feature.query.FeatureListResultDTO": unique symbol;
-    };
-}
-export declare interface PrivilegeDTO {
-    readonly id: string;
-    readonly identifier: string;
-    readonly description: string;
-    readonly type: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.model.PrivilegeDTO": unique symbol;
-    };
-}
-export declare class PermissionDefineCommand implements PermissionDefineCommandDTO {
-    constructor(identifier: string, description: string, features: Nullable<KtList<KtList<string>>>);
-    get identifier(): string;
-    get description(): string;
-    get features(): Nullable<KtList<KtList<string>>>;
-    copy(identifier?: string, description?: string, features?: Nullable<KtList<KtList<string>>>): PermissionDefineCommand;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: PermissionDefineCommandDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace PermissionDefineCommand {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => PermissionDefineCommand;
-    }
-}
-export declare interface PermissionDefineCommandDTO {
-    readonly identifier: string;
-    readonly description: string;
-    readonly features: Nullable<KtList<KtList<string>>>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.permission.command.PermissionDefineCommandDTO": unique symbol;
-    };
-}
-export declare class PermissionDefinedEvent implements PermissionDefinedEventDTO {
-    constructor(identifier: string);
-    get identifier(): string;
-    copy(identifier?: string): PermissionDefinedEvent;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: PermissionDefinedEventDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace PermissionDefinedEvent {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => PermissionDefinedEvent;
-    }
-}
-export declare interface PermissionDefinedEventDTO extends Event {
-    readonly identifier: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.permission.command.PermissionDefinedEventDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
-}
-export declare class Permission implements PermissionDTO {
-    constructor(id: string, identifier: string, description: string, features: Nullable<KtList<KtList<string>>>, type?: string);
-    get id(): string;
-    get identifier(): string;
-    get description(): string;
-    get features(): Nullable<KtList<KtList<string>>>;
-    get type(): string;
-    copy(id?: string, identifier?: string, description?: string, features?: Nullable<KtList<KtList<string>>>, type?: string): Permission;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: PermissionDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace Permission {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => Permission;
-    }
-}
-export declare interface PermissionDTO extends PrivilegeDTO {
-    readonly id: string;
-    readonly type: string;
-    readonly identifier: string;
-    readonly description: string;
-    readonly features: Nullable<KtList<KtList<string>>>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.permission.model.PermissionDTO": unique symbol;
-    } & PrivilegeDTO["__doNotUseOrImplementIt"];
-}
-export declare class PermissionGetQuery implements PermissionGetQueryDTO {
-    constructor(identifier: string);
-    get identifier(): string;
-    copy(identifier?: string): PermissionGetQuery;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: PermissionGetQueryDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace PermissionGetQuery {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => PermissionGetQuery;
-    }
-}
-export declare interface PermissionGetQueryDTO {
-    readonly identifier: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.permission.query.PermissionGetQueryDTO": unique symbol;
-    };
-}
-export declare class PermissionGetResult implements PermissionGetResultDTO {
-    constructor(item: Nullable<Permission>);
-    get item(): Nullable<Permission>;
-    copy(item?: Nullable<Permission>): PermissionGetResult;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: PermissionGetResultDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace PermissionGetResult {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => PermissionGetResult;
-    }
-}
-export declare interface PermissionGetResultDTO {
-    readonly item: Nullable<PermissionDTO>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.permission.query.PermissionGetResultDTO": unique symbol;
-    };
-}
-export declare class PermissionListQuery implements PermissionListQueryDTO {
-    constructor();
-    readonly __doNotUseOrImplementIt: PermissionListQueryDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace PermissionListQuery {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => PermissionListQuery;
-    }
-}
-export declare interface PermissionListQueryDTO {
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.permission.query.PermissionListQueryDTO": unique symbol;
-    };
-}
-export declare class PermissionListResult implements PermissionListResultDTO {
-    constructor(items: KtList<Permission>);
-    get items(): KtList<Permission>;
-    copy(items?: KtList<Permission>): PermissionListResult;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: PermissionListResultDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace PermissionListResult {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => PermissionListResult;
-    }
-}
-export declare interface PermissionListResultDTO {
-    readonly items: KtList<PermissionDTO>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.permission.query.PermissionListResultDTO": unique symbol;
-    };
-}
-export declare class RoleDefineCommand implements RoleDefineCommandDTO {
-    constructor(identifier: string, description: string, targets: KtList<string>, locale: KtMap<string, string>, bindings: Nullable<KtMap<string, KtList<string>>>, permissions: Nullable<KtList<string>>);
-    get identifier(): string;
-    get description(): string;
-    get targets(): KtList<string>;
-    get locale(): KtMap<string, string>;
-    get bindings(): Nullable<KtMap<string, KtList<string>>>;
-    get permissions(): Nullable<KtList<string>>;
-    copy(identifier?: string, description?: string, targets?: KtList<string>, locale?: KtMap<string, string>, bindings?: Nullable<KtMap<string, KtList<string>>>, permissions?: Nullable<KtList<string>>): RoleDefineCommand;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: RoleDefineCommandDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace RoleDefineCommand {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => RoleDefineCommand;
-    }
-}
-export declare interface RoleDefineCommandDTO {
-    readonly identifier: string;
-    readonly description: string;
-    readonly targets: KtList<string>;
-    readonly locale: KtMap<string, string>;
-    readonly bindings: Nullable<KtMap<string, KtList<string>>>;
-    readonly permissions: Nullable<KtList<string>>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.role.command.RoleDefineCommandDTO": unique symbol;
-    };
-}
-export declare class RoleDefinedEvent implements RoleDefinedEventDTO {
-    constructor(identifier: string);
-    get identifier(): string;
-    copy(identifier?: string): RoleDefinedEvent;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: RoleDefinedEventDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace RoleDefinedEvent {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => RoleDefinedEvent;
-    }
-}
-export declare interface RoleDefinedEventDTO extends Event {
-    readonly identifier: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.role.command.RoleDefinedEventDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
-}
-export declare class Role implements RoleDTO {
-    constructor(id: string, identifier: string, description: string, targets: KtList<string>, locale: KtMap<string, string>, bindings: KtMap<string, KtList<Role>>, permissions: KtList<string>, type?: string);
-    get id(): string;
-    get identifier(): string;
-    get description(): string;
-    get targets(): KtList<string>;
-    get locale(): KtMap<string, string>;
-    get bindings(): KtMap<string, KtList<Role>>;
-    get permissions(): KtList<string>;
-    get type(): string;
-    copy(id?: string, identifier?: string, description?: string, targets?: KtList<string>, locale?: KtMap<string, string>, bindings?: KtMap<string, KtList<Role>>, permissions?: KtList<string>, type?: string): Role;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: RoleDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace Role {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => Role;
-    }
-}
-export declare interface RoleDTO extends PrivilegeDTO {
-    readonly id: string;
-    readonly type: string;
-    readonly identifier: string;
-    readonly description: string;
-    readonly targets: KtList<string>;
-    readonly locale: KtMap<string, string>;
-    readonly bindings: KtMap<string, KtList<RoleDTO>>;
-    readonly permissions: KtList<string>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.role.model.RoleDTO": unique symbol;
-    } & PrivilegeDTO["__doNotUseOrImplementIt"];
-}
-export declare abstract class RoleTargetValues {
-    static readonly getInstance: () => typeof RoleTargetValues.$metadata$.type;
-    private constructor();
-}
-export declare namespace RoleTargetValues {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        abstract class type extends KtSingleton<constructor>() {
-            private constructor();
-        }
-        abstract class constructor {
-            get ORGANIZATION(): string;
-            get USER(): string;
-            get API_KEY(): string;
-            private constructor();
-        }
-    }
-}
-export declare class RoleGetQuery implements RoleGetQueryDTO {
-    constructor(identifier: string);
-    get identifier(): string;
-    copy(identifier?: string): RoleGetQuery;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: RoleGetQueryDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace RoleGetQuery {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => RoleGetQuery;
-    }
-}
-export declare interface RoleGetQueryDTO {
-    readonly identifier: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.role.query.RoleGetQueryDTO": unique symbol;
-    };
-}
-export declare class RoleGetResult implements RoleGetResultDTO {
-    constructor(item: Nullable<Role>);
-    get item(): Nullable<Role>;
-    copy(item?: Nullable<Role>): RoleGetResult;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: RoleGetResultDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace RoleGetResult {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => RoleGetResult;
-    }
-}
-export declare interface RoleGetResultDTO {
-    readonly item: Nullable<RoleDTO>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.role.query.RoleGetResultDTO": unique symbol;
-    };
-}
-export declare class RoleListQuery implements RoleListQueryDTO {
-    constructor(target: Nullable<string>);
-    get target(): Nullable<string>;
-    copy(target?: Nullable<string>): RoleListQuery;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: RoleListQueryDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace RoleListQuery {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => RoleListQuery;
-    }
-}
-export declare interface RoleListQueryDTO {
-    readonly target: Nullable<string>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.role.query.RoleListQueryDTO": unique symbol;
-    };
-}
-export declare class RoleListResult implements RoleListResultDTO {
-    constructor(items: KtList<Role>);
-    get items(): KtList<Role>;
-    copy(items?: KtList<Role>): RoleListResult;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: RoleListResultDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace RoleListResult {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => RoleListResult;
-    }
-}
-export declare interface RoleListResultDTO {
-    readonly items: KtList<RoleDTO>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.privilege.domain.role.query.RoleListResultDTO": unique symbol;
-    };
-}
-export declare class OrganizationCreateCommand implements OrganizationCreateCommandDTO {
-    constructor(siret: Nullable<string> | undefined, name: string, description?: Nullable<string>, address?: Nullable<Address>, website?: Nullable<string>, roles?: Nullable<KtList<string>>, parentOrganizationId?: Nullable<string>, attributes?: Nullable<KtMap<string, string>>, status?: string);
-    get siret(): Nullable<string>;
-    get name(): string;
-    get description(): Nullable<string>;
-    get address(): Nullable<Address>;
-    get website(): Nullable<string>;
-    get roles(): Nullable<KtList<string>>;
-    get parentOrganizationId(): Nullable<string>;
-    get attributes(): Nullable<KtMap<string, string>>;
-    get status(): string;
-    copy(siret?: Nullable<string>, name?: string, description?: Nullable<string>, address?: Nullable<Address>, website?: Nullable<string>, roles?: Nullable<KtList<string>>, parentOrganizationId?: Nullable<string>, attributes?: Nullable<KtMap<string, string>>, status?: string): OrganizationCreateCommand;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: OrganizationCreateCommandDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace OrganizationCreateCommand {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => OrganizationCreateCommand;
-    }
-}
-export declare interface OrganizationCreateCommandDTO extends Command {
-    readonly siret: Nullable<string>;
-    readonly name: string;
-    readonly description: Nullable<string>;
-    readonly address: Nullable<AddressDTO>;
-    readonly website: Nullable<string>;
-    readonly roles: Nullable<KtList<string>>;
-    readonly parentOrganizationId: Nullable<string>;
-    readonly attributes: Nullable<KtMap<string, string>>;
-    readonly status: Nullable<string>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.command.OrganizationCreateCommandDTO": unique symbol;
-    } & Command["__doNotUseOrImplementIt"];
-}
-export declare class OrganizationCreatedEvent implements OrganizationCreatedEventDTO {
-    constructor(id: string, parentOrganization?: Nullable<string>);
-    get id(): string;
-    get parentOrganization(): Nullable<string>;
-    copy(id?: string, parentOrganization?: Nullable<string>): OrganizationCreatedEvent;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: OrganizationCreatedEventDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace OrganizationCreatedEvent {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => OrganizationCreatedEvent;
-    }
-}
-export declare interface OrganizationCreatedEventDTO extends Event {
-    readonly id: string;
-    readonly parentOrganization: Nullable<string>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.command.OrganizationCreatedEventDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
-}
-export declare interface OrganizationDeleteCommandDTO extends OrganizationCoreDeleteCommandDTO {
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.command.OrganizationDeleteCommandDTO": unique symbol;
-    } & OrganizationCoreDeleteCommandDTO["__doNotUseOrImplementIt"];
-}
-export declare interface OrganizationDeletedEventDTO extends OrganizationCoreDeletedEventDTO {
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.command.OrganizationDeletedEventDTO": unique symbol;
-    } & OrganizationCoreDeletedEventDTO["__doNotUseOrImplementIt"];
-}
-export declare class OrganizationDisableCommand implements OrganizationDisableCommandDTO {
-    constructor(id: string, disabledBy: Nullable<string>, anonymize: boolean, attributes: Nullable<KtMap<string, string>>, userAttributes: Nullable<KtMap<string, string>>);
-    get id(): string;
-    get disabledBy(): Nullable<string>;
-    get anonymize(): boolean;
-    get attributes(): Nullable<KtMap<string, string>>;
-    get userAttributes(): Nullable<KtMap<string, string>>;
-    copy(id?: string, disabledBy?: Nullable<string>, anonymize?: boolean, attributes?: Nullable<KtMap<string, string>>, userAttributes?: Nullable<KtMap<string, string>>): OrganizationDisableCommand;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: OrganizationDisableCommandDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace OrganizationDisableCommand {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => OrganizationDisableCommand;
-    }
-}
-export declare interface OrganizationDisableCommandDTO extends Command {
-    readonly id: string;
-    readonly disabledBy: Nullable<string>;
-    readonly anonymize: boolean;
-    readonly attributes: Nullable<KtMap<string, string>>;
-    readonly userAttributes: Nullable<KtMap<string, string>>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.command.OrganizationDisableCommandDTO": unique symbol;
-    } & Command["__doNotUseOrImplementIt"];
-}
-export declare class OrganizationDisabledEvent implements OrganizationDisabledEventDTO {
-    constructor(id: string, userIds: KtList<string>);
-    get id(): string;
-    get userIds(): KtList<string>;
-    copy(id?: string, userIds?: KtList<string>): OrganizationDisabledEvent;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: OrganizationDisabledEventDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace OrganizationDisabledEvent {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => OrganizationDisabledEvent;
-    }
-}
-export declare interface OrganizationDisabledEventDTO extends Event {
-    readonly id: string;
-    readonly userIds: KtList<string>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.command.OrganizationDisabledEventDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
-}
-export declare class OrganizationUpdateCommand implements OrganizationUpdateCommandDTO {
-    constructor(id: string, name: string, description: Nullable<string>, address: Nullable<Address>, website: Nullable<string>, roles: Nullable<KtList<string>>, attributes: Nullable<KtMap<string, string>>, status: Nullable<string>);
-    get id(): string;
-    get name(): string;
-    get description(): Nullable<string>;
-    get address(): Nullable<Address>;
-    get website(): Nullable<string>;
-    get roles(): Nullable<KtList<string>>;
-    get attributes(): Nullable<KtMap<string, string>>;
-    get status(): Nullable<string>;
-    copy(id?: string, name?: string, description?: Nullable<string>, address?: Nullable<Address>, website?: Nullable<string>, roles?: Nullable<KtList<string>>, attributes?: Nullable<KtMap<string, string>>, status?: Nullable<string>): OrganizationUpdateCommand;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: OrganizationUpdateCommandDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace OrganizationUpdateCommand {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => OrganizationUpdateCommand;
-    }
-}
-export declare interface OrganizationUpdateCommandDTO extends Command {
-    readonly id: string;
-    readonly name: string;
-    readonly description: Nullable<string>;
-    readonly address: Nullable<AddressDTO>;
-    readonly website: Nullable<string>;
-    readonly roles: Nullable<KtList<string>>;
-    readonly attributes: Nullable<KtMap<string, string>>;
-    readonly status: Nullable<string>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.command.OrganizationUpdateCommandDTO": unique symbol;
-    } & Command["__doNotUseOrImplementIt"];
-}
-export declare class OrganizationUpdatedResult implements OrganizationUpdatedResultDTO {
-    constructor(id: string);
-    get id(): string;
-    copy(id?: string): OrganizationUpdatedResult;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: OrganizationUpdatedResultDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace OrganizationUpdatedResult {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => OrganizationUpdatedResult;
-    }
-}
-export declare interface OrganizationUpdatedResultDTO extends Event {
+export declare interface WithEnvelopeId {
     readonly id: string;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.command.OrganizationUpdatedResultDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+        readonly "f2.dsl.cqrs.envelope.WithEnvelopeId": unique symbol;
+    };
 }
-export declare interface OrganizationUploadLogoCommandDTO extends Command {
-    readonly id: string;
+export declare interface Command extends Message {
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.command.OrganizationUploadLogoCommandDTO": unique symbol;
-    } & Command["__doNotUseOrImplementIt"];
+        readonly "f2.dsl.cqrs.Command": unique symbol;
+    } & Message["__doNotUseOrImplementIt"];
 }
-export declare interface OrganizationUploadedLogoEventDTO extends Event {
-    readonly id: string;
-    readonly url: string;
+export declare interface Event extends Message {
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.im.f2.organization.domain.command.OrganizationUploadedLogoEventDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+        readonly "f2.dsl.cqrs.Event": unique symbol;
+    } & Message["__doNotUseOrImplementIt"];
+}
+export declare interface Message {
+    readonly __doNotUseOrImplementIt: {
+        readonly "f2.dsl.cqrs.Message": unique symbol;
+    };
+}
+export declare interface Problem extends Message {
+    readonly __doNotUseOrImplementIt: {
+        readonly "f2.dsl.cqrs.Problem": unique symbol;
+    } & Message["__doNotUseOrImplementIt"];
+}
+export declare interface Query extends Message {
+    readonly __doNotUseOrImplementIt: {
+        readonly "f2.dsl.cqrs.Query": unique symbol;
+    } & Message["__doNotUseOrImplementIt"];
 }
 export declare class Organization implements OrganizationDTO {
     constructor(id: string, siret: Nullable<string>, name: string, description: Nullable<string>, address: Nullable<Address>, website: Nullable<string>, attributes: KtMap<string, string>, roles: KtList<Role>, logo: Nullable<string>, status: string, enabled: boolean, disabledBy: Nullable<string>, creationDate: bigint, disabledDate: Nullable<bigint>);
+    copy(id?: string, siret?: Nullable<string>, name?: string, description?: Nullable<string>, address?: Nullable<Address>, website?: Nullable<string>, attributes?: KtMap<string, string>, roles?: KtList<Role>, logo?: Nullable<string>, status?: string, enabled?: boolean, disabledBy?: Nullable<string>, creationDate?: bigint, disabledDate?: Nullable<bigint>): Organization;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
     get id(): string;
     get siret(): Nullable<string>;
     get name(): string;
@@ -1232,10 +1051,6 @@ export declare class Organization implements OrganizationDTO {
     get disabledBy(): Nullable<string>;
     get creationDate(): bigint;
     get disabledDate(): Nullable<bigint>;
-    copy(id?: string, siret?: Nullable<string>, name?: string, description?: Nullable<string>, address?: Nullable<Address>, website?: Nullable<string>, attributes?: KtMap<string, string>, roles?: KtList<Role>, logo?: Nullable<string>, status?: string, enabled?: boolean, disabledBy?: Nullable<string>, creationDate?: bigint, disabledDate?: Nullable<bigint>): Organization;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
     readonly __doNotUseOrImplementIt: OrganizationDTO["__doNotUseOrImplementIt"];
 }
 export declare namespace Organization {
@@ -1265,13 +1080,13 @@ export declare interface OrganizationDTO {
 }
 export declare class OrganizationRef implements OrganizationRefDTO {
     constructor(id: string, name: string, roles: KtList<string>);
+    copy(id?: string, name?: string, roles?: KtList<string>): OrganizationRef;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
     get id(): string;
     get name(): string;
     get roles(): KtList<string>;
-    copy(id?: string, name?: string, roles?: KtList<string>): OrganizationRef;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
     readonly __doNotUseOrImplementIt: OrganizationRefDTO["__doNotUseOrImplementIt"];
 }
 export declare namespace OrganizationRef {
@@ -1306,6 +1121,197 @@ export declare namespace OrganizationStatusValues {
         }
     }
 }
+export declare class OrganizationCreateCommand implements OrganizationCreateCommandDTO {
+    constructor(siret: Nullable<string> | undefined, name: string, description?: Nullable<string>, address?: Nullable<Address>, website?: Nullable<string>, roles?: Nullable<KtList<string>>, parentOrganizationId?: Nullable<string>, attributes?: Nullable<KtMap<string, string>>, status?: string);
+    copy(siret?: Nullable<string>, name?: string, description?: Nullable<string>, address?: Nullable<Address>, website?: Nullable<string>, roles?: Nullable<KtList<string>>, parentOrganizationId?: Nullable<string>, attributes?: Nullable<KtMap<string, string>>, status?: string): OrganizationCreateCommand;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get siret(): Nullable<string>;
+    get name(): string;
+    get description(): Nullable<string>;
+    get address(): Nullable<Address>;
+    get website(): Nullable<string>;
+    get roles(): Nullable<KtList<string>>;
+    get parentOrganizationId(): Nullable<string>;
+    get attributes(): Nullable<KtMap<string, string>>;
+    get status(): string;
+    readonly __doNotUseOrImplementIt: OrganizationCreateCommandDTO["__doNotUseOrImplementIt"] & Command["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare namespace OrganizationCreateCommand {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => OrganizationCreateCommand;
+    }
+}
+export declare interface OrganizationCreateCommandDTO extends Command {
+    readonly siret: Nullable<string>;
+    readonly name: string;
+    readonly description: Nullable<string>;
+    readonly address: Nullable<AddressDTO>;
+    readonly website: Nullable<string>;
+    readonly roles: Nullable<KtList<string>>;
+    readonly parentOrganizationId: Nullable<string>;
+    readonly attributes: Nullable<KtMap<string, string>>;
+    readonly status: Nullable<string>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.organization.domain.command.OrganizationCreateCommandDTO": unique symbol;
+    } & Command["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare class OrganizationCreatedEvent implements OrganizationCreatedEventDTO {
+    constructor(id: string, parentOrganization?: Nullable<string>);
+    copy(id?: string, parentOrganization?: Nullable<string>): OrganizationCreatedEvent;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get id(): string;
+    get parentOrganization(): Nullable<string>;
+    readonly __doNotUseOrImplementIt: OrganizationCreatedEventDTO["__doNotUseOrImplementIt"] & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare namespace OrganizationCreatedEvent {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => OrganizationCreatedEvent;
+    }
+}
+export declare interface OrganizationCreatedEventDTO extends Event {
+    readonly id: string;
+    readonly parentOrganization: Nullable<string>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.organization.domain.command.OrganizationCreatedEventDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare interface OrganizationDeleteCommandDTO extends OrganizationCoreDeleteCommandDTO {
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.organization.domain.command.OrganizationDeleteCommandDTO": unique symbol;
+    } & OrganizationCoreDeleteCommandDTO["__doNotUseOrImplementIt"] & Command["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare interface OrganizationDeletedEventDTO extends OrganizationCoreDeletedEventDTO {
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.organization.domain.command.OrganizationDeletedEventDTO": unique symbol;
+    } & OrganizationCoreDeletedEventDTO["__doNotUseOrImplementIt"] & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare class OrganizationDisableCommand implements OrganizationDisableCommandDTO {
+    constructor(id: string, disabledBy: Nullable<string>, anonymize: boolean, attributes: Nullable<KtMap<string, string>>, userAttributes: Nullable<KtMap<string, string>>);
+    copy(id?: string, disabledBy?: Nullable<string>, anonymize?: boolean, attributes?: Nullable<KtMap<string, string>>, userAttributes?: Nullable<KtMap<string, string>>): OrganizationDisableCommand;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get id(): string;
+    get disabledBy(): Nullable<string>;
+    get anonymize(): boolean;
+    get attributes(): Nullable<KtMap<string, string>>;
+    get userAttributes(): Nullable<KtMap<string, string>>;
+    readonly __doNotUseOrImplementIt: OrganizationDisableCommandDTO["__doNotUseOrImplementIt"] & Command["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare namespace OrganizationDisableCommand {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => OrganizationDisableCommand;
+    }
+}
+export declare interface OrganizationDisableCommandDTO extends Command {
+    readonly id: string;
+    readonly disabledBy: Nullable<string>;
+    readonly anonymize: boolean;
+    readonly attributes: Nullable<KtMap<string, string>>;
+    readonly userAttributes: Nullable<KtMap<string, string>>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.organization.domain.command.OrganizationDisableCommandDTO": unique symbol;
+    } & Command["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare class OrganizationDisabledEvent implements OrganizationDisabledEventDTO {
+    constructor(id: string, userIds: KtList<string>);
+    copy(id?: string, userIds?: KtList<string>): OrganizationDisabledEvent;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get id(): string;
+    get userIds(): KtList<string>;
+    readonly __doNotUseOrImplementIt: OrganizationDisabledEventDTO["__doNotUseOrImplementIt"] & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare namespace OrganizationDisabledEvent {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => OrganizationDisabledEvent;
+    }
+}
+export declare interface OrganizationDisabledEventDTO extends Event {
+    readonly id: string;
+    readonly userIds: KtList<string>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.organization.domain.command.OrganizationDisabledEventDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare class OrganizationUpdateCommand implements OrganizationUpdateCommandDTO {
+    constructor(id: string, name: string, description: Nullable<string>, address: Nullable<Address>, website: Nullable<string>, roles: Nullable<KtList<string>>, attributes: Nullable<KtMap<string, string>>, status: Nullable<string>);
+    copy(id?: string, name?: string, description?: Nullable<string>, address?: Nullable<Address>, website?: Nullable<string>, roles?: Nullable<KtList<string>>, attributes?: Nullable<KtMap<string, string>>, status?: Nullable<string>): OrganizationUpdateCommand;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get id(): string;
+    get name(): string;
+    get description(): Nullable<string>;
+    get address(): Nullable<Address>;
+    get website(): Nullable<string>;
+    get roles(): Nullable<KtList<string>>;
+    get attributes(): Nullable<KtMap<string, string>>;
+    get status(): Nullable<string>;
+    readonly __doNotUseOrImplementIt: OrganizationUpdateCommandDTO["__doNotUseOrImplementIt"] & Command["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare namespace OrganizationUpdateCommand {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => OrganizationUpdateCommand;
+    }
+}
+export declare interface OrganizationUpdateCommandDTO extends Command {
+    readonly id: string;
+    readonly name: string;
+    readonly description: Nullable<string>;
+    readonly address: Nullable<AddressDTO>;
+    readonly website: Nullable<string>;
+    readonly roles: Nullable<KtList<string>>;
+    readonly attributes: Nullable<KtMap<string, string>>;
+    readonly status: Nullable<string>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.organization.domain.command.OrganizationUpdateCommandDTO": unique symbol;
+    } & Command["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare class OrganizationUpdatedResult implements OrganizationUpdatedResultDTO {
+    constructor(id: string);
+    copy(id?: string): OrganizationUpdatedResult;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
+    get id(): string;
+    readonly __doNotUseOrImplementIt: OrganizationUpdatedResultDTO["__doNotUseOrImplementIt"] & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare namespace OrganizationUpdatedResult {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => OrganizationUpdatedResult;
+    }
+}
+export declare interface OrganizationUpdatedResultDTO extends Event {
+    readonly id: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.organization.domain.command.OrganizationUpdatedResultDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare interface OrganizationUploadLogoCommandDTO extends Command {
+    readonly id: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.organization.domain.command.OrganizationUploadLogoCommandDTO": unique symbol;
+    } & Command["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
+export declare interface OrganizationUploadedLogoEventDTO extends Event {
+    readonly id: string;
+    readonly url: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.im.f2.organization.domain.command.OrganizationUploadedLogoEventDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
+}
 export declare abstract class OrganizationPolicies {
     static readonly getInstance: () => typeof OrganizationPolicies.$metadata$.type;
     private constructor();
@@ -1331,12 +1337,12 @@ export declare namespace OrganizationPolicies {
 }
 export declare class OrganizationGetFromInseeQuery implements OrganizationGetFromInseeQueryDTO {
     constructor(siret: string);
-    get siret(): string;
     copy(siret?: string): OrganizationGetFromInseeQuery;
-    toString(): string;
-    hashCode(): number;
     equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: OrganizationGetFromInseeQueryDTO["__doNotUseOrImplementIt"];
+    hashCode(): number;
+    toString(): string;
+    get siret(): string;
+    readonly __doNotUseOrImplementIt: OrganizationGetFromInseeQueryDTO["__doNotUseOrImplementIt"] & Query["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }
 export declare namespace OrganizationGetFromInseeQuery {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
@@ -1348,16 +1354,16 @@ export declare interface OrganizationGetFromInseeQueryDTO extends Query {
     readonly siret: string;
     readonly __doNotUseOrImplementIt: {
         readonly "io.komune.im.f2.organization.domain.query.OrganizationGetFromInseeQueryDTO": unique symbol;
-    } & Query["__doNotUseOrImplementIt"];
+    } & Query["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationGetFromInseeResult implements OrganizationGetFromInseeResultDTO {
     constructor(item: Nullable<Organization>);
-    get item(): Nullable<Organization>;
     copy(item?: Nullable<Organization>): OrganizationGetFromInseeResult;
-    toString(): string;
-    hashCode(): number;
     equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: OrganizationGetFromInseeResultDTO["__doNotUseOrImplementIt"];
+    hashCode(): number;
+    toString(): string;
+    get item(): Nullable<Organization>;
+    readonly __doNotUseOrImplementIt: OrganizationGetFromInseeResultDTO["__doNotUseOrImplementIt"] & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }
 export declare namespace OrganizationGetFromInseeResult {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
@@ -1369,16 +1375,16 @@ export declare interface OrganizationGetFromInseeResultDTO extends Event {
     readonly item: Nullable<OrganizationDTO>;
     readonly __doNotUseOrImplementIt: {
         readonly "io.komune.im.f2.organization.domain.query.OrganizationGetFromInseeResultDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+    } & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationGetQuery implements OrganizationGetQueryDTO {
     constructor(id: string);
-    get id(): string;
     copy(id?: string): OrganizationGetQuery;
-    toString(): string;
-    hashCode(): number;
     equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: OrganizationGetQueryDTO["__doNotUseOrImplementIt"];
+    hashCode(): number;
+    toString(): string;
+    get id(): string;
+    readonly __doNotUseOrImplementIt: OrganizationGetQueryDTO["__doNotUseOrImplementIt"] & Query["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }
 export declare namespace OrganizationGetQuery {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
@@ -1390,16 +1396,16 @@ export declare interface OrganizationGetQueryDTO extends Query {
     readonly id: string;
     readonly __doNotUseOrImplementIt: {
         readonly "io.komune.im.f2.organization.domain.query.OrganizationGetQueryDTO": unique symbol;
-    } & Query["__doNotUseOrImplementIt"];
+    } & Query["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationGetResult implements OrganizationGetResultDTO {
     constructor(item: Nullable<Organization>);
-    get item(): Nullable<Organization>;
     copy(item?: Nullable<Organization>): OrganizationGetResult;
-    toString(): string;
-    hashCode(): number;
     equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: OrganizationGetResultDTO["__doNotUseOrImplementIt"];
+    hashCode(): number;
+    toString(): string;
+    get item(): Nullable<Organization>;
+    readonly __doNotUseOrImplementIt: OrganizationGetResultDTO["__doNotUseOrImplementIt"] & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }
 export declare namespace OrganizationGetResult {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
@@ -1411,10 +1417,14 @@ export declare interface OrganizationGetResultDTO extends Event {
     readonly item: Nullable<OrganizationDTO>;
     readonly __doNotUseOrImplementIt: {
         readonly "io.komune.im.f2.organization.domain.query.OrganizationGetResultDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+    } & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationPageQuery implements OrganizationPageQueryDTO {
     constructor(name: Nullable<string> | undefined, role: Nullable<string> | undefined, attributes: Nullable<KtMap<string, string>> | undefined, status: Nullable<KtList<string>> | undefined, withDisabled: Nullable<boolean> | undefined, offset: Nullable<number>, limit: Nullable<number>, roles?: Nullable<KtList<string>>);
+    copy(name?: Nullable<string>, role?: Nullable<string>, attributes?: Nullable<KtMap<string, string>>, status?: Nullable<KtList<string>>, withDisabled?: Nullable<boolean>, offset?: Nullable<number>, limit?: Nullable<number>, roles?: Nullable<KtList<string>>): OrganizationPageQuery;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
     get name(): Nullable<string>;
     get role(): Nullable<string>;
     get attributes(): Nullable<KtMap<string, string>>;
@@ -1423,11 +1433,7 @@ export declare class OrganizationPageQuery implements OrganizationPageQueryDTO {
     get offset(): Nullable<number>;
     get limit(): Nullable<number>;
     get roles(): Nullable<KtList<string>>;
-    copy(name?: Nullable<string>, role?: Nullable<string>, attributes?: Nullable<KtMap<string, string>>, status?: Nullable<KtList<string>>, withDisabled?: Nullable<boolean>, offset?: Nullable<number>, limit?: Nullable<number>, roles?: Nullable<KtList<string>>): OrganizationPageQuery;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: OrganizationPageQueryDTO["__doNotUseOrImplementIt"];
+    readonly __doNotUseOrImplementIt: OrganizationPageQueryDTO["__doNotUseOrImplementIt"] & Query["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }
 export declare namespace OrganizationPageQuery {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
@@ -1446,17 +1452,17 @@ export declare interface OrganizationPageQueryDTO extends Query {
     readonly limit: Nullable<number>;
     readonly __doNotUseOrImplementIt: {
         readonly "io.komune.im.f2.organization.domain.query.OrganizationPageQueryDTO": unique symbol;
-    } & Query["__doNotUseOrImplementIt"];
+    } & Query["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationPageResult implements OrganizationPageResultDTO {
     constructor(items: KtList<Organization>, total: number);
+    copy(items?: KtList<Organization>, total?: number): OrganizationPageResult;
+    equals(other: Nullable<unknown>): boolean;
+    hashCode(): number;
+    toString(): string;
     get items(): KtList<Organization>;
     get total(): number;
-    copy(items?: KtList<Organization>, total?: number): OrganizationPageResult;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: OrganizationPageResultDTO["__doNotUseOrImplementIt"];
+    readonly __doNotUseOrImplementIt: OrganizationPageResultDTO["__doNotUseOrImplementIt"] & PageDTO<unknown>["__doNotUseOrImplementIt"];
 }
 export declare namespace OrganizationPageResult {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
@@ -1473,12 +1479,12 @@ export declare interface OrganizationPageResultDTO extends PageDTO<OrganizationD
 }
 export declare class OrganizationRefGetQuery implements OrganizationRefGetQueryDTO {
     constructor(id: string);
-    get id(): string;
     copy(id?: string): OrganizationRefGetQuery;
-    toString(): string;
-    hashCode(): number;
     equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: OrganizationRefGetQueryDTO["__doNotUseOrImplementIt"];
+    hashCode(): number;
+    toString(): string;
+    get id(): string;
+    readonly __doNotUseOrImplementIt: OrganizationRefGetQueryDTO["__doNotUseOrImplementIt"] & Query["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }
 export declare namespace OrganizationRefGetQuery {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
@@ -1490,16 +1496,16 @@ export declare interface OrganizationRefGetQueryDTO extends Query {
     readonly id: string;
     readonly __doNotUseOrImplementIt: {
         readonly "io.komune.im.f2.organization.domain.query.OrganizationRefGetQueryDTO": unique symbol;
-    } & Query["__doNotUseOrImplementIt"];
+    } & Query["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationRefGetResult implements OrganizationRefGetResultDTO {
     constructor(item: Nullable<OrganizationRef>);
-    get item(): Nullable<OrganizationRef>;
     copy(item?: Nullable<OrganizationRef>): OrganizationRefGetResult;
-    toString(): string;
-    hashCode(): number;
     equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: OrganizationRefGetResultDTO["__doNotUseOrImplementIt"];
+    hashCode(): number;
+    toString(): string;
+    get item(): Nullable<OrganizationRef>;
+    readonly __doNotUseOrImplementIt: OrganizationRefGetResultDTO["__doNotUseOrImplementIt"] & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }
 export declare namespace OrganizationRefGetResult {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
@@ -1511,16 +1517,16 @@ export declare interface OrganizationRefGetResultDTO extends Event {
     readonly item: Nullable<OrganizationRefDTO>;
     readonly __doNotUseOrImplementIt: {
         readonly "io.komune.im.f2.organization.domain.query.OrganizationRefGetResultDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+    } & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationRefListQuery implements OrganizationRefListQueryDTO {
     constructor(withDisabled?: boolean);
-    get withDisabled(): boolean;
     copy(withDisabled?: boolean): OrganizationRefListQuery;
-    toString(): string;
-    hashCode(): number;
     equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: OrganizationRefListQueryDTO["__doNotUseOrImplementIt"];
+    hashCode(): number;
+    toString(): string;
+    get withDisabled(): boolean;
+    readonly __doNotUseOrImplementIt: OrganizationRefListQueryDTO["__doNotUseOrImplementIt"] & Query["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }
 export declare namespace OrganizationRefListQuery {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
@@ -1532,16 +1538,16 @@ export declare interface OrganizationRefListQueryDTO extends Query {
     readonly withDisabled: boolean;
     readonly __doNotUseOrImplementIt: {
         readonly "io.komune.im.f2.organization.domain.query.OrganizationRefListQueryDTO": unique symbol;
-    } & Query["__doNotUseOrImplementIt"];
+    } & Query["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }
 export declare class OrganizationRefListResult implements OrganizationRefListResultDTO {
     constructor(items: KtList<OrganizationRef>);
-    get items(): KtList<OrganizationRef>;
     copy(items?: KtList<OrganizationRef>): OrganizationRefListResult;
-    toString(): string;
-    hashCode(): number;
     equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: OrganizationRefListResultDTO["__doNotUseOrImplementIt"];
+    hashCode(): number;
+    toString(): string;
+    get items(): KtList<OrganizationRef>;
+    readonly __doNotUseOrImplementIt: OrganizationRefListResultDTO["__doNotUseOrImplementIt"] & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }
 export declare namespace OrganizationRefListResult {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
@@ -1553,5 +1559,5 @@ export declare interface OrganizationRefListResultDTO extends Event {
     readonly items: KtList<OrganizationRefDTO>;
     readonly __doNotUseOrImplementIt: {
         readonly "io.komune.im.f2.organization.domain.query.OrganizationRefListResultDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+    } & Event["__doNotUseOrImplementIt"] & Message["__doNotUseOrImplementIt"];
 }

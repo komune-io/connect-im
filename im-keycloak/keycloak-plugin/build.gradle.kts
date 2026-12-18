@@ -1,5 +1,3 @@
-import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
-
 plugins {
     kotlin("jvm")
     alias(libs.plugins.shadow)
@@ -21,13 +19,9 @@ tasks {
 
 subprojects {
     plugins.withType(JavaPlugin::class.java).whenPluginAdded {
-        the<KotlinJvmProjectExtension>().apply {
-            jvmToolchain(11)
-        }
         dependencies {
             val compileOnly by configurations
             compileOnly(libs.bundles.keycloak.all)
-
         }
     }
 }

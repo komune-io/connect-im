@@ -9,6 +9,10 @@ pluginManagement {
         }
         gradlePluginPortal()
         mavenCentral()
+        maven {
+            url = uri("https://central.sonatype.com/repository/maven-snapshots")
+            mavenContent { snapshotsOnly() }
+        }
     }
     plugins {
         id("io.komune.fixers.gradle.settings") version fixersVersion
