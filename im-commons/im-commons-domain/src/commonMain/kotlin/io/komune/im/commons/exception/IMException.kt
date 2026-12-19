@@ -1,12 +1,16 @@
 package io.komune.im.commons.exception
 
-// The coroutine stack trace recovery cannot copy it (the `error` field), and the fix,
-// `kotlin.coroutines.debug.StackTraceRecoverable`, is a JVM-only experimental stdlib API this
-// common class cannot implement.
-@Suppress("MissingStackTraceRecoverable")
+import kotlin.coroutines.ExperimentalStdlibCoroutineSupportApi
+import kotlin.coroutines.debug.StackTraceRecoverable
+
+// The `error` field keeps the coroutine stack trace recovery from copying it through a constructor,
+// so the copy is explicit, with the original as its cause.
+@OptIn(ExperimentalStdlibCoroutineSupportApi::class)
 class IMException(
     val error: IMError,
     val from: Throwable? = null
-): Exception(error.description, from)
+): Exception(error.description, from), StackTraceRecoverable<IMException> {
+    override fun copyForStackTraceRecovery(): IMException = IMException(error, this)
+}
 
 fun IMError.asException(from: Throwable? = null): IMException = IMException(this, from)
